@@ -1,0 +1,34 @@
+{
+  "groups": [
+    {"id": "look-up", "name": "Look it up"},
+    {"id": "learn", "name": "Learn it"},
+    {"id": "together", "name": "Make them work together"}
+  ],
+  "sources": {
+    "claude": {"name": "Claude glossary", "url": "https://platform.claude.com/docs/en/about-claude/glossary"},
+    "chroma": {"name": "Chroma chunking study", "url": "https://www.trychroma.com/research/evaluating-chunking"},
+    "microsoft": {"name": "Microsoft chunking guide", "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents"},
+    "anthropic": {"name": "Anthropic retrieval tests", "url": "https://www.anthropic.com/news/contextual-retrieval"},
+    "weaviate": {"name": "Weaviate hybrid search guide", "url": "https://docs.weaviate.io/weaviate/search/hybrid"},
+    "unsloth": {"name": "Unsloth LoRA guide", "url": "https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/lora-hyperparameters-guide"},
+    "qlora": {"name": "QLoRA paper", "url": "https://arxiv.org/abs/2305.14314"},
+    "knowledge": {"name": "Knowledge extraction paper", "url": "https://arxiv.org/abs/2309.14316"},
+    "raft": {"name": "RAFT paper", "url": "https://arxiv.org/abs/2403.10131"}
+  },
+  "settings": [
+    {"id": "temperature", "group": "look-up", "lesson": 1, "name": "Temperature", "up": "More varied answers", "down": "More repeatable answers. Not more true.", "wrong": "Facts differ on each run", "first": "0 for facts", "source": "claude"},
+    {"id": "chunk-size", "group": "look-up", "lesson": 2, "name": "Chunk size", "up": "More context, vaguer matches", "down": "Sharper matches, but facts get cut", "wrong": "Right page found, answer missing", "first": "200 to 500 tokens", "source": "chroma"},
+    {"id": "overlap", "group": "look-up", "lesson": 2, "name": "Overlap", "up": "Fewer facts cut in half", "down": "Less repeated text", "wrong": "The same sentence fills the prompt", "first": "10 to 25% of the chunk", "source": "microsoft"},
+    {"id": "k", "group": "look-up", "lesson": 3, "name": "k (results used)", "up": "Evidence more likely included; more noise, slower", "down": "Shorter prompt; evidence may be missed", "wrong": "Evidence sits just below the cut-off", "first": "5, then compare with 10 and 20", "source": "anthropic"},
+    {"id": "balance", "group": "look-up", "lesson": 3, "name": "Hybrid balance", "up": "Towards meaning: handles rewording", "down": "Towards keywords: handles codenames", "wrong": "One kind of question always fails", "first": "Equal (0.5)", "source": "weaviate"},
+    {"id": "r", "group": "learn", "lesson": 5, "name": "r", "up": "Can learn a more complex change; more to train and store", "down": "Smaller add-on; may be too simple", "wrong": "Training error stays high (r too low)", "first": "16", "source": "unsloth"},
+    {"id": "alpha", "group": "learn", "lesson": 6, "name": "Alpha", "up": "Add-on has a stronger effect", "down": "Weaker effect", "wrong": "Changing r also changed the strength", "first": "Equal to r, or double", "source": "unsloth"},
+    {"id": "learning-rate", "group": "learn", "lesson": 6, "name": "Learning rate", "up": "Learns faster, then becomes unstable", "down": "Stable but slow", "wrong": "Error jumps about, or hardly moves", "first": "2e-4 (0.0002)", "source": "unsloth"},
+    {"id": "dropout", "group": "learn", "lesson": 6, "name": "Dropout", "up": "May reduce memorising; slower learning", "down": "Fits training data more closely", "wrong": "Good on training data, poor on new questions", "first": "0; try 0.1 if it memorises", "source": "unsloth"},
+    {"id": "passes", "group": "learn", "lesson": 6, "name": "Passes over the data (epochs)", "up": "Lower training error, then memorising", "down": "May not learn enough", "wrong": "Error on new questions starts rising", "first": "1 to 3", "source": "unsloth"},
+    {"id": "varied-examples", "group": "learn", "lesson": 6, "name": "Varied examples", "up": "Better on new wording", "down": "More memorising", "wrong": "Only the exact training wording works", "first": "Several wordings per fact", "source": "knowledge"},
+    {"id": "bits", "group": "learn", "lesson": 7, "name": "Bits per weight", "up": "More exact, more memory", "down": "Less memory, small rounding errors", "wrong": "Out of memory", "first": "4-bit for training", "source": "qlora"},
+    {"id": "misleading", "group": "together", "lesson": 8, "name": "Misleading chunks in training", "up": "Learns to ignore bad text; too many may teach it to ignore good text", "down": "Trusts whatever it is given", "wrong": "Copies an answer from the wrong page", "first": "Compare a few mixes", "source": "raft"},
+    {"id": "max-searches", "group": "together", "lesson": 9, "name": "Maximum searches", "up": "Can solve questions with more steps; slower", "down": "Faster; two-step questions fail", "wrong": "Repeats the same search", "first": "3", "source": null}
+  ]
+}

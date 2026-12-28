@@ -42,3 +42,48 @@ The set of questions is called an *evaluation set*. It is only useful if three t
    You cannot say yet. With so few questions, a gap of 3 could easily be chance. Compare
    the systems question by question, put an interval around the difference, and collect more
    questions if the interval includes zero.
+
+## M1: Search
+
+**The idea.** Before an LLM can use a document, search has to find it. There are two common ways:
+
+- **Keyword search (BM25)** looks for the same words. Rare words count for more.
+- **Meaning search** turns each text into a list of numbers (an *embedding*) and compares
+  directions. It can match "limping" with "sore leg".
+
+**Hybrid search** merges both lists. Their scores are on different scales, so we merge by
+*position* in each list. This is called *reciprocal rank fusion*.
+
+**How our code does it.**
+- `docs/js/lib/bm25.js`, `vectors.js` and `search.js` hold the calculations, with no page code.
+- `docs/data/word-vectors.json` holds toy vectors for about 200 words. We fixed them from
+  everyday meanings before scoring any question, and did not adjust them afterwards.
+- With k = 3 and an equal balance, all needed pages are found for:
+
+| Questions | Keywords | Meaning | Hybrid |
+|---|---|---|---|
+| Uses the codename (24) | 24 | 20 | 24 |
+| Everyday words (24) | 16 | 21 | 20 |
+| Two steps (12) | 0 | 1 | 0 |
+| All (60) | 40 | 42 | 44 |
+
+- Hybrid is best overall but not every time. For the limping dog, meaning puts the right page
+  1st, keywords put it 11th, and the mix puts it 4th, just outside the top 3.
+- These numbers come from toy vectors. They explain the idea; they are not a benchmark.
+- `tests/js/content.test.js` checks the lesson's claims, so the text cannot drift from the data.
+
+**Interview questions**
+
+1. *When does keyword search beat embeddings?*
+   For exact names, codes and new company words. An embedding model may never have seen
+   "form B-14", or may know "Compass" only as a compass.
+
+2. *Why merge by rank instead of adding the scores?*
+   BM25 has no fixed upper limit, while cosine similarity stays between -1 and 1. Added
+   directly, one can drown out the other. Positions are comparable. The cost is that you lose
+   how *strongly* each search preferred a page.
+
+3. *Hybrid search has the best average. Should you stop there?*
+   No. Split the score by type of question. Ours fails almost every two-step question, and
+   the average hides that. A bigger k barely helps, because the second page is only named
+   inside the first one.

@@ -2,7 +2,7 @@
 
 *Should your LLM look it up, or learn it?*
 
-Status: **approved.** M0 (data) is built and waiting for your review.
+Status: **approved.** M0 (data) is approved. M1 is built and waiting for your review.
 
 ## 1. What changed from version 1
 
@@ -88,7 +88,7 @@ Each keeps the seven-part shape from the brief.
 | **A** | **Look it up** | | | |
 | 1 | Sounds sure, is wrong | Next-word toy: starting phrase, temperature, include handbook or not | Word-pair counts turned into probabilities | It is a word counter, not an LLM |
 | 2 | Chunks | A page with coloured cuts: size, overlap, cut at headings, page | Real splitting; evidence sentences kept whole | Counts words, not model tokens |
-| 3 | Search | Three ranked lists: question, method, k, hybrid balance | BM25, cosine similarity, weighted rank merge | Word vectors are hand-made toys |
+| 3 | Search | Three ranked lists side by side: question, k, hybrid balance | BM25, cosine similarity, weighted rank merge | Word vectors are hand-made toys |
 | 4 | Prompt and evidence | The assembled prompt: question, k, word budget, order | Exact check that the evidence is present | A model may still ignore it |
 | **B** | **Learn it** | | | |
 | 5 | LoRA and r | Target, learned change, gap: r, true complexity, steps | Gradient descent on two small matrices | One small matrix, not an LLM |
@@ -115,22 +115,23 @@ to go next" list.
 
 Each lesson shows its own rows inside part 6, "In real life". A page called **Settings
 guide** collects them all. Starting points are common first tries, not rules; in M1 to M4
-I will check each against a paper or official docs and link it.
+I will check each against a paper or official docs and link it. (Checked in M1. Several
+changed; `docs/data/settings.json` holds the current values and links.)
 
 | Setting | Turn it up | Turn it down | Sign it is wrong | First try |
 |---|---|---|---|---|
 | **Look it up** | | | | |
 | Temperature | More varied answers | More repeatable answers. Not more true. | Facts differ on each run | 0 for facts |
-| Chunk size | More context, vaguer matches | Sharper matches, but facts get cut | Right page found, answer missing | 200 to 400 tokens |
-| Overlap | Fewer facts cut in half | Less repeated text | The same sentence fills the prompt | 10 to 20% |
-| k (chunks used) | Evidence more likely included; more noise, slower | Shorter prompt; evidence may be missed | Evidence sits just below the cut-off | 3 to 5 |
+| Chunk size | More context, vaguer matches | Sharper matches, but facts get cut | Right page found, answer missing | 200 to 500 tokens |
+| Overlap | Fewer facts cut in half | Less repeated text | The same sentence fills the prompt | 10 to 25% |
+| k (chunks used) | Evidence more likely included; more noise, slower | Shorter prompt; evidence may be missed | Evidence sits just below the cut-off | 5, then compare with 10 and 20 |
 | Hybrid balance | Towards meaning: handles rewording | Towards keywords: handles codenames | One kind of question always fails | Equal |
 | **Learn it** | | | | |
-| r | Can learn a more complex change; more to train and store | Smaller add-on; may be too simple | Training error stays high (r too low) | 8 or 16 |
+| r | Can learn a more complex change; more to train and store | Smaller add-on; may be too simple | Training error stays high (r too low) | 16 |
 | alpha | Add-on has a stronger effect (scaled by alpha / r) | Weaker effect | Changing r also changed the strength | Equal to r, or double |
-| Learning rate | Learns faster, then becomes unstable | Stable but slow | Error jumps about, or hardly moves | 1e-4 to 2e-4 |
-| Dropout | Less memorising; slower learning | Fits training data more closely | Good on training data, poor on new questions | 0 to 0.1 |
-| Passes over the data | Lower training error, then memorising | May not learn enough | Unseen error starts rising | Stop when it rises |
+| Learning rate | Learns faster, then becomes unstable | Stable but slow | Error jumps about, or hardly moves | 2e-4 |
+| Dropout | Less memorising; slower learning | Fits training data more closely | Good on training data, poor on new questions | 0; try 0.1 if it memorises |
+| Passes over the data | Lower training error, then memorising | May not learn enough | Unseen error starts rising | 1 to 3 |
 | Varied examples | Better on new wording | More memorising | Only the exact training wording works | Several wordings per fact |
 | Bits per weight | More exact, more memory | Less memory, small rounding errors | Out of memory | 4-bit for training |
 | **Together** | | | | |
