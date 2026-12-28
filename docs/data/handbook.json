@@ -1,0 +1,608 @@
+{
+  "notice": "Invented clinic. Not veterinary advice.",
+  "clinic": "Moonwhisker Animal Clinic",
+  "pages": [
+    {
+      "id": "biscuit",
+      "codename": "Biscuit",
+      "plain_name": "upset stomach",
+      "definition": "A Biscuit visit is for a pet with an upset stomach.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "A Biscuit visit is for a pet with an upset stomach.",
+            "The name comes from the clinic's first patient, a dog who ate a whole tin of them."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Biscuit visits go to the Green Room.",
+            "Plan 25 minutes for a Biscuit visit.",
+            "Odile leads every Biscuit visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form B-14 for each Biscuit visit.",
+            "Biscuit notes go in a yellow folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Biscuit owners to bring a washable blanket.",
+            "Phone the owner 2 days after a Biscuit visit.",
+            "Spare towels for Biscuit visits are in the tall cupboard."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, a Biscuit visit borrows the Marble room.",
+            "If the Biscuit lead is away, the Teacup lead covers."
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "old": "Biscuit visits go to the Green Room.",
+          "new": "Biscuit visits go to the Blue Room."
+        }
+      ]
+    },
+    {
+      "id": "velcro",
+      "codename": "Velcro",
+      "plain_name": "itchy skin",
+      "definition": "A Velcro visit is for a pet with itchy skin.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "A Velcro visit is for a pet with itchy skin.",
+            "The name is a joke about how much fur sticks to our uniforms."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Velcro visits go to the Attic Room.",
+            "Plan 35 minutes for a Velcro visit.",
+            "Tomas leads every Velcro visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form V-07 for each Velcro visit.",
+            "Velcro notes go in a purple folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Velcro owners to bring the pet's usual brush.",
+            "Phone the owner 4 days after a Velcro visit.",
+            "Lint rollers for Velcro visits are in drawer 6."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, a Velcro visit borrows the Saffron room.",
+            "If the Velcro lead is away, the Domino lead covers."
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "old": "Phone the owner 4 days after a Velcro visit.",
+          "new": "Phone the owner 9 days after a Velcro visit."
+        }
+      ]
+    },
+    {
+      "id": "domino",
+      "codename": "Domino",
+      "plain_name": "teeth cleaning",
+      "definition": "A Domino visit is for teeth cleaning.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "A Domino visit is for teeth cleaning.",
+            "The name comes from the black and white tiles on the floor."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Domino visits go to the Copper Room.",
+            "Plan 90 minutes for a Domino visit.",
+            "Ines leads every Domino visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form D-31 for each Domino visit.",
+            "Domino notes go in a white folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Domino owners to bring a soft toy.",
+            "Phone the owner 1 day after a Domino visit.",
+            "Every Domino pet goes home with a Shiny Smile badge."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, a Domino visit borrows the Teacup room.",
+            "If the Domino lead is away, the Pogo lead covers."
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "old": "Plan 90 minutes for a Domino visit.",
+          "new": "Plan 75 minutes for a Domino visit."
+        }
+      ]
+    },
+    {
+      "id": "pogo",
+      "codename": "Pogo",
+      "plain_name": "sore leg",
+      "definition": "A Pogo visit is for a pet with a sore leg.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "A Pogo visit is for a pet with a sore leg.",
+            "The name comes from a terrier who hopped all the way to the front desk."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Pogo visits go to the Garden Room.",
+            "Plan 40 minutes for a Pogo visit.",
+            "Marek leads every Pogo visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form P-22 for each Pogo visit.",
+            "Pogo notes go in an orange folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Pogo owners to bring a short video of the pet walking.",
+            "Phone the owner 3 days after a Pogo visit.",
+            "The folding ramp for Pogo visits is behind the front desk."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, a Pogo visit borrows the Compass room.",
+            "If the Pogo lead is away, the Bumblebee lead covers."
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "old": "Fill in form P-22 for each Pogo visit.",
+          "new": "Fill in form P-58 for each Pogo visit."
+        }
+      ]
+    },
+    {
+      "id": "acorn",
+      "codename": "Acorn",
+      "plain_name": "first visit for a puppy or kitten",
+      "definition": "An Acorn visit is the first visit for a puppy or kitten.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "An Acorn visit is the first visit for a puppy or kitten.",
+            "The name is a reminder that small things grow."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Acorn visits go to the Sunrise Room.",
+            "Plan 50 minutes for an Acorn visit.",
+            "Lotte leads every Acorn visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form A-03 for each Acorn visit.",
+            "Acorn notes go in a mint folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Acorn owners to bring the adoption papers.",
+            "Phone the owner 7 days after an Acorn visit.",
+            "Each Acorn pet's paw print goes on the hallway wall."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, an Acorn visit borrows the Biscuit room.",
+            "If the Acorn lead is away, the Marble lead covers."
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "old": "Ask Acorn owners to bring the adoption papers.",
+          "new": "Ask Acorn owners to bring a photo of the pet's bed."
+        }
+      ]
+    },
+    {
+      "id": "compass",
+      "codename": "Compass",
+      "plain_name": "microchip",
+      "definition": "A Compass visit is for fitting a microchip.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "A Compass visit is for fitting a microchip.",
+            "The name is about helping lost pets find their way home."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Compass visits go to the Harbour Room.",
+            "Plan 10 minutes for a Compass visit.",
+            "Samir leads every Compass visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form C-19 for each Compass visit.",
+            "Compass notes go in a blue folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Compass owners to bring proof of address.",
+            "Phone the owner 5 days after a Compass visit.",
+            "Every Compass pet gets a collar tag shaped like a star."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, a Compass visit borrows the Bumblebee room.",
+            "If the Compass lead is away, the Acorn lead covers."
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "old": "Samir leads every Compass visit.",
+          "new": "Hana leads every Compass visit."
+        }
+      ]
+    },
+    {
+      "id": "teacup",
+      "codename": "Teacup",
+      "plain_name": "check-up for an older pet",
+      "definition": "A Teacup visit is a check-up for an older pet.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "A Teacup visit is a check-up for an older pet.",
+            "The name comes from the tea we offer, because these visits are never rushed."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Teacup visits go to the Library Room.",
+            "Plan 45 minutes for a Teacup visit.",
+            "Rosa leads every Teacup visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form T-28 for each Teacup visit.",
+            "Teacup notes go in a silver folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Teacup owners to bring a list of the pet's daily habits.",
+            "Phone the owner 6 days after a Teacup visit.",
+            "Play piano music during Teacup visits."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, a Teacup visit borrows the Velcro room.",
+            "If the Teacup lead is away, the Saffron lead covers."
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "old": "Teacup notes go in a silver folder.",
+          "new": "Teacup notes go in a pink folder."
+        }
+      ]
+    },
+    {
+      "id": "lantern",
+      "codename": "Lantern",
+      "plain_name": "overnight stay",
+      "definition": "A Lantern visit is an overnight stay.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "A Lantern visit is an overnight stay.",
+            "The name comes from the small lamp we leave on in the corridor."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Lantern visits go to the Owl Room.",
+            "Plan 30 minutes for a Lantern check-in.",
+            "Henrik leads every Lantern visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form L-40 for each Lantern visit.",
+            "Lantern notes go in a black folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Lantern owners to bring the pet's own bowl.",
+            "The night nurse looks in on Lantern guests every 2 hours.",
+            "Send Lantern owners a photo of their pet at 8 pm."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, a Lantern visit borrows the Domino room.",
+            "If the Lantern lead is away, the Umbrella lead covers."
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "old": "The night nurse looks in on Lantern guests every 2 hours.",
+          "new": "The night nurse looks in on Lantern guests every 3 hours."
+        }
+      ]
+    },
+    {
+      "id": "bumblebee",
+      "codename": "Bumblebee",
+      "plain_name": "yearly vaccination",
+      "definition": "A Bumblebee visit is for a yearly vaccination.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "A Bumblebee visit is for a yearly vaccination.",
+            "The name is a joke: one tiny sting and it is over."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Bumblebee visits go to the Meadow Room.",
+            "Plan 20 minutes for a Bumblebee visit.",
+            "Yuki leads every Bumblebee visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form K-09 for each Bumblebee visit.",
+            "Bumblebee notes go in a striped folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Bumblebee owners to bring the pet's record booklet.",
+            "Phone the owner 10 days after a Bumblebee visit.",
+            "Post the Bumblebee reminder card 3 weeks before the visit."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, a Bumblebee visit borrows the Umbrella room.",
+            "If the Bumblebee lead is away, the Velcro lead covers."
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "old": "Plan 20 minutes for a Bumblebee visit.",
+          "new": "Plan 12 minutes for a Bumblebee visit."
+        }
+      ]
+    },
+    {
+      "id": "marble",
+      "codename": "Marble",
+      "plain_name": "nail trim",
+      "definition": "A Marble visit is for a nail trim.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "A Marble visit is for a nail trim.",
+            "The name comes from the smooth floor, which shows every scratch."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Marble visits go to the Pebble Room.",
+            "Plan 15 minutes for a Marble visit.",
+            "Femi leads every Marble visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form M-16 for each Marble visit.",
+            "Marble notes go in a turquoise folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Marble owners to bring an old towel.",
+            "Phone the owner 11 days after a Marble visit.",
+            "Marble visits need no booking on Thursdays."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, a Marble visit borrows the Acorn room.",
+            "If the Marble lead is away, the Lantern lead covers."
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "saffron",
+      "codename": "Saffron",
+      "plain_name": "weight check",
+      "definition": "A Saffron visit is a weight check.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "A Saffron visit is a weight check.",
+            "The name comes from the golden colour of the old kitchen scales."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Saffron visits go to the Orchard Room.",
+            "Plan 55 minutes for a Saffron visit.",
+            "Noor leads every Saffron visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form S-25 for each Saffron visit.",
+            "Saffron notes go in a red folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Saffron owners to bring a photo of the food bowl.",
+            "Phone the owner 14 days after a Saffron visit.",
+            "The big scale for Saffron visits is next to the back door."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, a Saffron visit borrows the Pogo room.",
+            "If the Saffron lead is away, the Compass lead covers."
+          ]
+        }
+      ],
+      "changes": []
+    },
+    {
+      "id": "umbrella",
+      "codename": "Umbrella",
+      "plain_name": "nervous pet",
+      "definition": "An Umbrella visit is for a nervous pet.",
+      "sections": [
+        {
+          "heading": "What it is",
+          "sentences": [
+            "An Umbrella visit is for a nervous pet.",
+            "The name is about giving shy animals somewhere to shelter."
+          ]
+        },
+        {
+          "heading": "Room and time",
+          "sentences": [
+            "Umbrella visits go to the Cloud Room.",
+            "Plan 60 minutes for an Umbrella visit.",
+            "Elif leads every Umbrella visit."
+          ]
+        },
+        {
+          "heading": "Paperwork",
+          "sentences": [
+            "Fill in form U-11 for each Umbrella visit.",
+            "Umbrella notes go in a brown folder."
+          ]
+        },
+        {
+          "heading": "Before and after",
+          "sentences": [
+            "Ask Umbrella owners to bring a T-shirt they have worn.",
+            "Phone the owner 8 days after an Umbrella visit.",
+            "Umbrella pets come in through the side door."
+          ]
+        },
+        {
+          "heading": "Plan B",
+          "sentences": [
+            "If its own room is full, an Umbrella visit borrows the Lantern room.",
+            "If the Umbrella lead is away, the Biscuit lead covers."
+          ]
+        }
+      ],
+      "changes": [
+        {
+          "old": "Phone the owner 8 days after an Umbrella visit.",
+          "new": "Phone the owner 13 days after an Umbrella visit."
+        }
+      ]
+    }
+  ]
+}

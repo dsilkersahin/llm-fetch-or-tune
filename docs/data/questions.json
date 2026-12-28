@@ -1,0 +1,1321 @@
+{
+  "notice": "Invented clinic. Not veterinary advice.",
+  "questions": [
+    {
+      "id": "q01",
+      "split": "test",
+      "kind": "changed",
+      "wording": "plain",
+      "question": "A dog keeps throwing up. Which room should I send it to?",
+      "answer": "Green Room",
+      "accepted": [
+        "green room",
+        "green"
+      ],
+      "evidence": [
+        {
+          "page": "biscuit",
+          "sentence": "Biscuit visits go to the Green Room."
+        }
+      ],
+      "version_2": {
+        "answer": "Blue Room",
+        "accepted": [
+          "blue room",
+          "blue"
+        ],
+        "evidence": [
+          {
+            "page": "biscuit",
+            "sentence": "Biscuit visits go to the Blue Room."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q02",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "Which form do I fill in for a Biscuit visit?",
+      "answer": "B-14",
+      "accepted": [
+        "b-14",
+        "b14"
+      ],
+      "evidence": [
+        {
+          "page": "biscuit",
+          "sentence": "Fill in form B-14 for each Biscuit visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q03",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "A cat came in after being sick on the carpet all morning. How long after the visit do we phone the owner?",
+      "answer": "2 days",
+      "accepted": [
+        "2 days",
+        "two days"
+      ],
+      "evidence": [
+        {
+          "page": "biscuit",
+          "sentence": "Phone the owner 2 days after a Biscuit visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q04",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "Where do we keep the spare towels for Biscuit visits?",
+      "answer": "tall cupboard",
+      "accepted": [
+        "tall cupboard"
+      ],
+      "evidence": [
+        {
+          "page": "biscuit",
+          "sentence": "Spare towels for Biscuit visits are in the tall cupboard."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q05",
+      "split": "test",
+      "kind": "changed",
+      "wording": "codename",
+      "question": "How many days after a Velcro visit do we phone the owner?",
+      "answer": "4 days",
+      "accepted": [
+        "4 days",
+        "four days",
+        "4",
+        "four"
+      ],
+      "evidence": [
+        {
+          "page": "velcro",
+          "sentence": "Phone the owner 4 days after a Velcro visit."
+        }
+      ],
+      "version_2": {
+        "answer": "9 days",
+        "accepted": [
+          "9 days",
+          "nine days",
+          "9",
+          "nine"
+        ],
+        "evidence": [
+          {
+            "page": "velcro",
+            "sentence": "Phone the owner 9 days after a Velcro visit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q06",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "My cat will not stop scratching. Which room is that visit in?",
+      "answer": "Attic Room",
+      "accepted": [
+        "attic room",
+        "attic"
+      ],
+      "evidence": [
+        {
+          "page": "velcro",
+          "sentence": "Velcro visits go to the Attic Room."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q07",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "An owner says their dog scratches itself all day. What should they bring along?",
+      "answer": "the pet's usual brush",
+      "accepted": [
+        "brush"
+      ],
+      "evidence": [
+        {
+          "page": "velcro",
+          "sentence": "Ask Velcro owners to bring the pet's usual brush."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q08",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "Where are the lint rollers for Velcro visits?",
+      "answer": "drawer 6",
+      "accepted": [
+        "drawer 6",
+        "drawer six"
+      ],
+      "evidence": [
+        {
+          "page": "velcro",
+          "sentence": "Lint rollers for Velcro visits are in drawer 6."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q09",
+      "split": "test",
+      "kind": "changed",
+      "wording": "plain",
+      "question": "How long should I plan for a cat that needs its teeth cleaned?",
+      "answer": "90 minutes",
+      "accepted": [
+        "90 minutes",
+        "90 min",
+        "ninety minutes"
+      ],
+      "evidence": [
+        {
+          "page": "domino",
+          "sentence": "Plan 90 minutes for a Domino visit."
+        }
+      ],
+      "version_2": {
+        "answer": "75 minutes",
+        "accepted": [
+          "75 minutes",
+          "75 min",
+          "seventy-five minutes"
+        ],
+        "evidence": [
+          {
+            "page": "domino",
+            "sentence": "Plan 75 minutes for a Domino visit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q10",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "What is the form number for a Domino visit?",
+      "answer": "D-31",
+      "accepted": [
+        "d-31",
+        "d31"
+      ],
+      "evidence": [
+        {
+          "page": "domino",
+          "sentence": "Fill in form D-31 for each Domino visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q11",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "What does a pet take home after having its teeth cleaned?",
+      "answer": "Shiny Smile badge",
+      "accepted": [
+        "shiny smile badge",
+        "badge"
+      ],
+      "evidence": [
+        {
+          "page": "domino",
+          "sentence": "Every Domino pet goes home with a Shiny Smile badge."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q12",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "What colour is the folder for Domino notes?",
+      "answer": "white",
+      "accepted": [
+        "white"
+      ],
+      "evidence": [
+        {
+          "page": "domino",
+          "sentence": "Domino notes go in a white folder."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q13",
+      "split": "test",
+      "kind": "changed",
+      "wording": "codename",
+      "question": "Which form goes with a Pogo visit?",
+      "answer": "P-22",
+      "accepted": [
+        "p-22",
+        "p22"
+      ],
+      "evidence": [
+        {
+          "page": "pogo",
+          "sentence": "Fill in form P-22 for each Pogo visit."
+        }
+      ],
+      "version_2": {
+        "answer": "P-58",
+        "accepted": [
+          "p-58",
+          "p58"
+        ],
+        "evidence": [
+          {
+            "page": "pogo",
+            "sentence": "Fill in form P-58 for each Pogo visit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q14",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "A dog is limping. What should the owner bring to the visit?",
+      "answer": "a short video of the pet walking",
+      "accepted": [
+        "video"
+      ],
+      "evidence": [
+        {
+          "page": "pogo",
+          "sentence": "Ask Pogo owners to bring a short video of the pet walking."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q15",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "We saw a cat that was limping. When do we phone the owner?",
+      "answer": "3 days after the visit",
+      "accepted": [
+        "3 days",
+        "three days"
+      ],
+      "evidence": [
+        {
+          "page": "pogo",
+          "sentence": "Phone the owner 3 days after a Pogo visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q16",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "Where is the folding ramp for Pogo visits kept?",
+      "answer": "behind the front desk",
+      "accepted": [
+        "behind the front desk",
+        "front desk"
+      ],
+      "evidence": [
+        {
+          "page": "pogo",
+          "sentence": "The folding ramp for Pogo visits is behind the front desk."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q17",
+      "split": "test",
+      "kind": "changed",
+      "wording": "plain",
+      "question": "A family is bringing in their new puppy. What do we ask them to bring?",
+      "answer": "adoption papers",
+      "accepted": [
+        "adoption papers",
+        "adoption paper"
+      ],
+      "evidence": [
+        {
+          "page": "acorn",
+          "sentence": "Ask Acorn owners to bring the adoption papers."
+        }
+      ],
+      "version_2": {
+        "answer": "a photo of the pet's bed",
+        "accepted": [
+          "photo of the pet's bed",
+          "photo of its bed",
+          "photo of the bed"
+        ],
+        "evidence": [
+          {
+            "page": "acorn",
+            "sentence": "Ask Acorn owners to bring a photo of the pet's bed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q18",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "Someone just got a kitten and wants to introduce it to us. Which room do they go to?",
+      "answer": "Sunrise Room",
+      "accepted": [
+        "sunrise room",
+        "sunrise"
+      ],
+      "evidence": [
+        {
+          "page": "acorn",
+          "sentence": "Acorn visits go to the Sunrise Room."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q19",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "Which form is used for an Acorn visit?",
+      "answer": "A-03",
+      "accepted": [
+        "a-03",
+        "a03"
+      ],
+      "evidence": [
+        {
+          "page": "acorn",
+          "sentence": "Fill in form A-03 for each Acorn visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q20",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "Where does an Acorn pet's paw print go?",
+      "answer": "hallway wall",
+      "accepted": [
+        "hallway wall",
+        "hallway"
+      ],
+      "evidence": [
+        {
+          "page": "acorn",
+          "sentence": "Each Acorn pet's paw print goes on the hallway wall."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q21",
+      "split": "test",
+      "kind": "changed",
+      "wording": "codename",
+      "question": "Who leads Compass visits?",
+      "answer": "Samir",
+      "accepted": [
+        "samir"
+      ],
+      "evidence": [
+        {
+          "page": "compass",
+          "sentence": "Samir leads every Compass visit."
+        }
+      ],
+      "version_2": {
+        "answer": "Hana",
+        "accepted": [
+          "hana"
+        ],
+        "evidence": [
+          {
+            "page": "compass",
+            "sentence": "Hana leads every Compass visit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q22",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "An owner wants their cat chipped in case it gets lost. How long does that take?",
+      "answer": "10 minutes",
+      "accepted": [
+        "10 minutes",
+        "10 min",
+        "ten minutes"
+      ],
+      "evidence": [
+        {
+          "page": "compass",
+          "sentence": "Plan 10 minutes for a Compass visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q23",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "What form do we need for a Compass visit?",
+      "answer": "C-19",
+      "accepted": [
+        "c-19",
+        "c19"
+      ],
+      "evidence": [
+        {
+          "page": "compass",
+          "sentence": "Fill in form C-19 for each Compass visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q24",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "What shape is the collar tag a dog gets when it is chipped?",
+      "answer": "star",
+      "accepted": [
+        "star"
+      ],
+      "evidence": [
+        {
+          "page": "compass",
+          "sentence": "Every Compass pet gets a collar tag shaped like a star."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q25",
+      "split": "test",
+      "kind": "changed",
+      "wording": "codename",
+      "question": "Which colour folder holds Teacup notes?",
+      "answer": "silver",
+      "accepted": [
+        "silver"
+      ],
+      "evidence": [
+        {
+          "page": "teacup",
+          "sentence": "Teacup notes go in a silver folder."
+        }
+      ],
+      "version_2": {
+        "answer": "pink",
+        "accepted": [
+          "pink"
+        ],
+        "evidence": [
+          {
+            "page": "teacup",
+            "sentence": "Teacup notes go in a pink folder."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q26",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "A fourteen-year-old cat is here for its check-up. What music do we play?",
+      "answer": "piano music",
+      "accepted": [
+        "piano"
+      ],
+      "evidence": [
+        {
+          "page": "teacup",
+          "sentence": "Play piano music during Teacup visits."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q27",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "When do we phone the owner after a Teacup visit?",
+      "answer": "6 days after the visit",
+      "accepted": [
+        "6 days",
+        "six days"
+      ],
+      "evidence": [
+        {
+          "page": "teacup",
+          "sentence": "Phone the owner 6 days after a Teacup visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q28",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "Where do I send an elderly dog that is here for a check-up?",
+      "answer": "Library Room",
+      "accepted": [
+        "library room",
+        "library"
+      ],
+      "evidence": [
+        {
+          "page": "teacup",
+          "sentence": "Teacup visits go to the Library Room."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q29",
+      "split": "test",
+      "kind": "changed",
+      "wording": "plain",
+      "question": "A cat is staying the night. How often does the nurse look in on it?",
+      "answer": "every 2 hours",
+      "accepted": [
+        "2 hours",
+        "two hours"
+      ],
+      "evidence": [
+        {
+          "page": "lantern",
+          "sentence": "The night nurse looks in on Lantern guests every 2 hours."
+        }
+      ],
+      "version_2": {
+        "answer": "every 3 hours",
+        "accepted": [
+          "3 hours",
+          "three hours"
+        ],
+        "evidence": [
+          {
+            "page": "lantern",
+            "sentence": "The night nurse looks in on Lantern guests every 3 hours."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q30",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "When do we send a photo to an owner whose dog is sleeping at the clinic?",
+      "answer": "8 pm",
+      "accepted": [
+        "8 pm",
+        "8pm",
+        "8 p.m.",
+        "20:00",
+        "eight pm"
+      ],
+      "evidence": [
+        {
+          "page": "lantern",
+          "sentence": "Send Lantern owners a photo of their pet at 8 pm."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q31",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "Which form belongs to a Lantern visit?",
+      "answer": "L-40",
+      "accepted": [
+        "l-40",
+        "l40"
+      ],
+      "evidence": [
+        {
+          "page": "lantern",
+          "sentence": "Fill in form L-40 for each Lantern visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q32",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "What colour folder do Lantern notes go in?",
+      "answer": "black",
+      "accepted": [
+        "black"
+      ],
+      "evidence": [
+        {
+          "page": "lantern",
+          "sentence": "Lantern notes go in a black folder."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q33",
+      "split": "test",
+      "kind": "changed",
+      "wording": "codename",
+      "question": "How many minutes do I plan for a Bumblebee visit?",
+      "answer": "20 minutes",
+      "accepted": [
+        "20 minutes",
+        "20 min",
+        "twenty minutes",
+        "20",
+        "twenty"
+      ],
+      "evidence": [
+        {
+          "page": "bumblebee",
+          "sentence": "Plan 20 minutes for a Bumblebee visit."
+        }
+      ],
+      "version_2": {
+        "answer": "12 minutes",
+        "accepted": [
+          "12 minutes",
+          "12 min",
+          "twelve minutes",
+          "12",
+          "twelve"
+        ],
+        "evidence": [
+          {
+            "page": "bumblebee",
+            "sentence": "Plan 12 minutes for a Bumblebee visit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q34",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "How early do we post the reminder card for a dog's annual jab?",
+      "answer": "3 weeks before the visit",
+      "accepted": [
+        "3 weeks",
+        "three weeks"
+      ],
+      "evidence": [
+        {
+          "page": "bumblebee",
+          "sentence": "Post the Bumblebee reminder card 3 weeks before the visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q35",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "A cat is due its annual jab. What should the owner bring?",
+      "answer": "the pet's record booklet",
+      "accepted": [
+        "record booklet",
+        "booklet"
+      ],
+      "evidence": [
+        {
+          "page": "bumblebee",
+          "sentence": "Ask Bumblebee owners to bring the pet's record booklet."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q36",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "What is the form number for a Bumblebee visit?",
+      "answer": "K-09",
+      "accepted": [
+        "k-09",
+        "k09"
+      ],
+      "evidence": [
+        {
+          "page": "bumblebee",
+          "sentence": "Fill in form K-09 for each Bumblebee visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q37",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "A dog's claws are too long. How much time should I book?",
+      "answer": "15 minutes",
+      "accepted": [
+        "15 minutes",
+        "15 min",
+        "fifteen minutes"
+      ],
+      "evidence": [
+        {
+          "page": "marble",
+          "sentence": "Plan 15 minutes for a Marble visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q38",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "On which day can people walk in without booking to have a cat's claws cut?",
+      "answer": "Thursday",
+      "accepted": [
+        "thursday",
+        "thursdays"
+      ],
+      "evidence": [
+        {
+          "page": "marble",
+          "sentence": "Marble visits need no booking on Thursdays."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q39",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "Which form do we use for Marble visits?",
+      "answer": "M-16",
+      "accepted": [
+        "m-16",
+        "m16"
+      ],
+      "evidence": [
+        {
+          "page": "marble",
+          "sentence": "Fill in form M-16 for each Marble visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q40",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "What do we ask Marble owners to bring?",
+      "answer": "an old towel",
+      "accepted": [
+        "old towel",
+        "towel"
+      ],
+      "evidence": [
+        {
+          "page": "marble",
+          "sentence": "Ask Marble owners to bring an old towel."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q41",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "How long do I plan for a cat whose owner thinks it has got too fat?",
+      "answer": "55 minutes",
+      "accepted": [
+        "55 minutes",
+        "55 min",
+        "fifty-five minutes"
+      ],
+      "evidence": [
+        {
+          "page": "saffron",
+          "sentence": "Plan 55 minutes for a Saffron visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q42",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "An owner worries that their dog is too heavy. Where is the big scale?",
+      "answer": "next to the back door",
+      "accepted": [
+        "next to the back door",
+        "back door"
+      ],
+      "evidence": [
+        {
+          "page": "saffron",
+          "sentence": "The big scale for Saffron visits is next to the back door."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q43",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "What form goes with a Saffron visit?",
+      "answer": "S-25",
+      "accepted": [
+        "s-25",
+        "s25"
+      ],
+      "evidence": [
+        {
+          "page": "saffron",
+          "sentence": "Fill in form S-25 for each Saffron visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q44",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "How long after a Saffron visit do we phone the owner?",
+      "answer": "14 days",
+      "accepted": [
+        "14 days",
+        "fourteen days",
+        "two weeks",
+        "2 weeks"
+      ],
+      "evidence": [
+        {
+          "page": "saffron",
+          "sentence": "Phone the owner 14 days after a Saffron visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q45",
+      "split": "test",
+      "kind": "changed",
+      "wording": "plain",
+      "question": "A cat was terrified the whole time it was here. How many days later do we phone the owner?",
+      "answer": "8 days",
+      "accepted": [
+        "8 days",
+        "eight days",
+        "8",
+        "eight"
+      ],
+      "evidence": [
+        {
+          "page": "umbrella",
+          "sentence": "Phone the owner 8 days after an Umbrella visit."
+        }
+      ],
+      "version_2": {
+        "answer": "13 days",
+        "accepted": [
+          "13 days",
+          "thirteen days",
+          "13",
+          "thirteen"
+        ],
+        "evidence": [
+          {
+            "page": "umbrella",
+            "sentence": "Phone the owner 13 days after an Umbrella visit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "q46",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "plain",
+      "question": "A dog is scared of the clinic. Which door should it use?",
+      "answer": "side door",
+      "accepted": [
+        "side door"
+      ],
+      "evidence": [
+        {
+          "page": "umbrella",
+          "sentence": "Umbrella pets come in through the side door."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q47",
+      "split": "train",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "Which form do I need for an Umbrella visit?",
+      "answer": "U-11",
+      "accepted": [
+        "u-11",
+        "u11"
+      ],
+      "evidence": [
+        {
+          "page": "umbrella",
+          "sentence": "Fill in form U-11 for each Umbrella visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q48",
+      "split": "test",
+      "kind": "one-step",
+      "wording": "codename",
+      "question": "What should Umbrella owners bring?",
+      "answer": "a T-shirt they have worn",
+      "accepted": [
+        "t-shirt",
+        "t shirt",
+        "tshirt"
+      ],
+      "evidence": [
+        {
+          "page": "umbrella",
+          "sentence": "Ask Umbrella owners to bring a T-shirt they have worn."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q49",
+      "split": "test",
+      "kind": "two-step",
+      "wording": "codename",
+      "question": "The room for Biscuit visits is full. Which room do we use instead?",
+      "answer": "Pebble Room",
+      "accepted": [
+        "pebble room",
+        "pebble"
+      ],
+      "evidence": [
+        {
+          "page": "biscuit",
+          "sentence": "If its own room is full, a Biscuit visit borrows the Marble room."
+        },
+        {
+          "page": "marble",
+          "sentence": "Marble visits go to the Pebble Room."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q50",
+      "split": "test",
+      "kind": "two-step",
+      "wording": "plain",
+      "question": "A dog is here because it keeps scratching, but the person who leads those visits is away. Who covers?",
+      "answer": "Ines",
+      "accepted": [
+        "ines"
+      ],
+      "evidence": [
+        {
+          "page": "velcro",
+          "sentence": "If the Velcro lead is away, the Domino lead covers."
+        },
+        {
+          "page": "domino",
+          "sentence": "Ines leads every Domino visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q51",
+      "split": "train",
+      "kind": "two-step",
+      "wording": "codename",
+      "question": "The room for Domino visits is full. Where does the visit go?",
+      "answer": "Library Room",
+      "accepted": [
+        "library room",
+        "library"
+      ],
+      "evidence": [
+        {
+          "page": "domino",
+          "sentence": "If its own room is full, a Domino visit borrows the Teacup room."
+        },
+        {
+          "page": "teacup",
+          "sentence": "Teacup visits go to the Library Room."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q52",
+      "split": "test",
+      "kind": "two-step",
+      "wording": "codename",
+      "question": "Who covers a Pogo visit when its lead is away?",
+      "answer": "Yuki",
+      "accepted": [
+        "yuki"
+      ],
+      "evidence": [
+        {
+          "page": "pogo",
+          "sentence": "If the Pogo lead is away, the Bumblebee lead covers."
+        },
+        {
+          "page": "bumblebee",
+          "sentence": "Yuki leads every Bumblebee visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q53",
+      "split": "train",
+      "kind": "two-step",
+      "wording": "plain",
+      "question": "A new puppy is coming in, but the person who leads first visits is away. Who takes over?",
+      "answer": "Femi",
+      "accepted": [
+        "femi"
+      ],
+      "evidence": [
+        {
+          "page": "acorn",
+          "sentence": "If the Acorn lead is away, the Marble lead covers."
+        },
+        {
+          "page": "marble",
+          "sentence": "Femi leads every Marble visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q54",
+      "split": "test",
+      "kind": "two-step",
+      "wording": "plain",
+      "question": "A cat is here to be chipped, but the usual room is full. Which room can we borrow?",
+      "answer": "Meadow Room",
+      "accepted": [
+        "meadow room",
+        "meadow"
+      ],
+      "evidence": [
+        {
+          "page": "compass",
+          "sentence": "If its own room is full, a Compass visit borrows the Bumblebee room."
+        },
+        {
+          "page": "bumblebee",
+          "sentence": "Bumblebee visits go to the Meadow Room."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q55",
+      "split": "test",
+      "kind": "two-step",
+      "wording": "codename",
+      "question": "The Teacup lead is away today. Who covers?",
+      "answer": "Noor",
+      "accepted": [
+        "noor"
+      ],
+      "evidence": [
+        {
+          "page": "teacup",
+          "sentence": "If the Teacup lead is away, the Saffron lead covers."
+        },
+        {
+          "page": "saffron",
+          "sentence": "Noor leads every Saffron visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q56",
+      "split": "test",
+      "kind": "two-step",
+      "wording": "plain",
+      "question": "A dog needs to stay the night, but the usual room is full. Where can it go?",
+      "answer": "Copper Room",
+      "accepted": [
+        "copper room",
+        "copper"
+      ],
+      "evidence": [
+        {
+          "page": "lantern",
+          "sentence": "If its own room is full, a Lantern visit borrows the Domino room."
+        },
+        {
+          "page": "domino",
+          "sentence": "Domino visits go to the Copper Room."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q57",
+      "split": "train",
+      "kind": "two-step",
+      "wording": "codename",
+      "question": "There is no space in the room for Bumblebee visits. Which room do we borrow?",
+      "answer": "Cloud Room",
+      "accepted": [
+        "cloud room",
+        "cloud"
+      ],
+      "evidence": [
+        {
+          "page": "bumblebee",
+          "sentence": "If its own room is full, a Bumblebee visit borrows the Umbrella room."
+        },
+        {
+          "page": "umbrella",
+          "sentence": "Umbrella visits go to the Cloud Room."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q58",
+      "split": "test",
+      "kind": "two-step",
+      "wording": "plain",
+      "question": "A cat needs its claws cut, but the person who leads those visits is away. Who steps in?",
+      "answer": "Henrik",
+      "accepted": [
+        "henrik"
+      ],
+      "evidence": [
+        {
+          "page": "marble",
+          "sentence": "If the Marble lead is away, the Lantern lead covers."
+        },
+        {
+          "page": "lantern",
+          "sentence": "Henrik leads every Lantern visit."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q59",
+      "split": "train",
+      "kind": "two-step",
+      "wording": "plain",
+      "question": "An overweight dog is here, but the usual room is full. Which room do we use?",
+      "answer": "Garden Room",
+      "accepted": [
+        "garden room",
+        "garden"
+      ],
+      "evidence": [
+        {
+          "page": "saffron",
+          "sentence": "If its own room is full, a Saffron visit borrows the Pogo room."
+        },
+        {
+          "page": "pogo",
+          "sentence": "Pogo visits go to the Garden Room."
+        }
+      ],
+      "version_2": null
+    },
+    {
+      "id": "q60",
+      "split": "test",
+      "kind": "two-step",
+      "wording": "codename",
+      "question": "The person who leads Umbrella visits is away. Who covers for them?",
+      "answer": "Odile",
+      "accepted": [
+        "odile"
+      ],
+      "evidence": [
+        {
+          "page": "umbrella",
+          "sentence": "If the Umbrella lead is away, the Biscuit lead covers."
+        },
+        {
+          "page": "biscuit",
+          "sentence": "Odile leads every Biscuit visit."
+        }
+      ],
+      "version_2": null
+    }
+  ]
+}
