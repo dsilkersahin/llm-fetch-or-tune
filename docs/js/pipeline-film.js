@@ -1,37 +1,10 @@
-// The RAG pipeline as one film. Every frame is worked out from the time alone, so the page
-// and the GIF (tools/make-gif.mjs) show exactly the same pictures.
+// The RAG pipeline as a film.
+import { C, arrow, box, ease, group, mix, text, wrap } from "./film-kit.js";
 import { embedText, makeChunks } from "./lib/pipeline.js";
 import { INSTRUCTION } from "./lib/prompt.js";
 import { cosine, textVector } from "./lib/vectors.js";
 
-const C = { sky: "#11152a", card: "#1f2750", line: "#46508a", ink: "#eceefa", soft: "#aab1d0", moon: "#f0c24b", accent: "#a9b6ff", good: "#6fd79c" };
 export const FILM = { question: "q14", chunkSize: 40, k: 3 };
-const WIDE = 720;
-
-// 0 before the start, 1 after the end, smooth in between.
-const ease = (s, start, length = 0.7) => {
-  const x = Math.min(Math.max((s - start) / length, 0), 1);
-  return x * x * (3 - 2 * x);
-};
-const mix = (from, to, share) => from + (to - from) * share;
-const safe = (text) => String(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;");
-
-const text = (x, y, words, { size = 24, fill = C.ink, weight = 400, anchor = "start", mono = false, opacity = 1 } = {}) =>
-  `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" text-anchor="${anchor}" opacity="${opacity}"${mono ? ` font-family="ui-monospace, Menlo, Consolas, monospace"` : ""}>${safe(words)}</text>`;
-const box = (x, y, w, h, { fill = C.card, stroke = C.line, opacity = 1, r = 14 } = {}) =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2" opacity="${opacity}"/>`;
-const group = (opacity, content, x = 0, y = 0) => `<g opacity="${opacity}" transform="translate(${x} ${y})">${content}</g>`;
-const arrow = (x1, y1, x2, y2, opacity = 1) =>
-  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${C.soft}" stroke-width="3" marker-end="url(#tip)" opacity="${opacity}"/>`;
-
-function wrap(words, length) {
-  const lines = [""];
-  for (const word of words.split(" ")) {
-    if (`${lines.at(-1)} ${word}`.trim().length > length) lines.push("");
-    lines[lines.length - 1] = `${lines.at(-1)} ${word}`.trim();
-  }
-  return lines;
-}
 
 // Everything the film shows is calculated here from the real data.
 export function filmStory({ pages, questions, dictionary }) {
@@ -90,7 +63,7 @@ const star = (scale) => `<g transform="translate(360 300) scale(${scale})"><circ
 
 const chunkName = (chunk) => chunk.title.replace(/ \(.*\)/, "");
 
-export const SCENES = [
+const scenes = [
   {
     name: "Chunking", lane: "INDEXING", seconds: 5, chips: ["chunk_size = 40", "chunk_overlap = 0"],
     caption: "Cut the documents into chunks. Our 12 handbook pages become 60 chunks.",
@@ -228,49 +201,4 @@ export const SCENES = [
   },
 ];
 
-// One frame, as SVG. withCaption adds the text that the page prints above the picture.
-export function frame(story, index, s, { withCaption = false } = {}) {
-  const scene = SCENES[index];
-  const stops = SCENES.length - 1;
-  const last = index === stops;
-  const rail = SCENES.slice(0, stops).map((_, i) => {
-    const x = 30 + i * 32;
-    return (i ? `<line x1="${x - 23}" y1="30" x2="${x - 9}" y2="30" stroke="${i <= index ? C.moon : C.line}" stroke-width="3"/>` : "")
-      + `<circle cx="${x}" cy="30" r="${i === index ? 10 : 7}" fill="${i <= index ? C.moon : C.line}"/>`;
-  }).join("");
-  const lane = scene.lane === "INDEXING" ? "INDEXING · once" : scene.lane ? "QUERY · every question" : "";
-  let x = 22;
-  const chips = scene.chips.map((chip) => {
-    const w = chip.length * 12.4 + 28;
-    const html = box(x, 552, w, 36, { r: 18, stroke: C.accent }) + text(x + w / 2, 577, chip, { size: 20, mono: true, anchor: "middle", fill: C.accent });
-    x += w + 12;
-    return html;
-  }).join("");
-  const caption = withCaption ? wrap(scene.caption, 48).map((line, i) => text(22, 628 + i * 32, line, { size: 25 })).join("") : "";
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDE} ${withCaption ? WIDE : 604}" font-family="ui-rounded, 'Nunito', 'Segoe UI', system-ui, sans-serif" aria-hidden="true">
-    <defs><marker id="tip" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="${C.soft}"/></marker></defs>
-    <rect width="${WIDE}" height="${WIDE}" fill="${C.sky}"/>${rail}
-    ${text(698, 37, lane, { size: 20, weight: 700, anchor: "end", fill: C.soft })}
-    ${text(20, 84, last ? scene.name : `${index + 1}. ${scene.name}`, { size: 36, weight: 700 })}
-    ${scene.draw(s, story)}${chips}${caption}</svg>`;
-}
-
-// Play one scene in a place on the page. A new scene stops the one before it.
-export function filmPlayer(place, story) {
-  let running = 0;
-  return (index) => {
-    cancelAnimationFrame(running);
-    const { seconds } = SCENES[index];
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      place.innerHTML = frame(story, index, seconds);
-      return;
-    }
-    const start = performance.now();
-    const tick = (now) => {
-      const s = Math.min(Math.max((now - start) / 1000, 0), seconds);
-      place.innerHTML = frame(story, index, s);
-      if (s < seconds) running = requestAnimationFrame(tick);
-    };
-    tick(start);
-  };
-}
+export const RAG_FILM = { scenes, lanes: { INDEXING: "INDEXING · once", QUERY: "QUERY · every question" } };

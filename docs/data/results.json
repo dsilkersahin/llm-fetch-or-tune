@@ -1,3 +1,4443 @@
 {
-  "status": "not_run"
+ "model": "Qwen/Qwen2.5-1.5B-Instruct",
+ "systems": [
+  {
+   "id": "plain",
+   "name": "Plain LLM",
+   "versions": {
+    "1": {
+     "right": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "right_by_run": [
+      0
+     ],
+     "kinds": {
+      "changed": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.5,
+       "wrong": 0.5
+      },
+      "one-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.4444,
+       "wrong": 0.5556
+      },
+      "two-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.25,
+       "wrong": 0.75
+      }
+     },
+     "seconds": 0.35,
+     "searches": 0,
+     "evidence_found": null
+    },
+    "2": {
+     "right": 0.0,
+     "interval": [
+      0.0,
+      0.0
+     ],
+     "right_by_run": [
+      0
+     ],
+     "kinds": {
+      "changed": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.5,
+       "wrong": 0.5
+      },
+      "one-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.4444,
+       "wrong": 0.5556
+      },
+      "two-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.25,
+       "wrong": 0.75
+      }
+     },
+     "seconds": 0.37,
+     "searches": 0,
+     "evidence_found": null
+    }
+   }
+  },
+  {
+   "id": "rag",
+   "name": "RAG",
+   "versions": {
+    "1": {
+     "right": 0.6389,
+     "interval": [
+      0.4722,
+      0.7778
+     ],
+     "right_by_run": [
+      23
+     ],
+     "kinds": {
+      "changed": {
+       "right": 1.0,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 0.0
+      },
+      "one-step": {
+       "right": 0.7222,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 0.2778
+      },
+      "two-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 1.0
+      }
+     },
+     "seconds": 0.33,
+     "searches": 1,
+     "evidence_found": 24
+    },
+    "2": {
+     "right": 0.6389,
+     "interval": [
+      0.4722,
+      0.7778
+     ],
+     "right_by_run": [
+      23
+     ],
+     "kinds": {
+      "changed": {
+       "right": 0.9,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 0.1
+      },
+      "one-step": {
+       "right": 0.7778,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 0.2222
+      },
+      "two-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 1.0
+      }
+     },
+     "seconds": 0.35,
+     "searches": 1,
+     "evidence_found": 24
+    }
+   }
+  },
+  {
+   "id": "tuned",
+   "name": "Fine-tuned",
+   "versions": {
+    "1": {
+     "right": 0.2593,
+     "interval": [
+      0.1389,
+      0.3889
+     ],
+     "right_by_run": [
+      9,
+      11,
+      8
+     ],
+     "kinds": {
+      "changed": {
+       "right": 0.3667,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 0.6333
+      },
+      "one-step": {
+       "right": 0.3148,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 0.6852
+      },
+      "two-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 1.0
+      }
+     },
+     "seconds": 0.34,
+     "searches": 0,
+     "evidence_found": null
+    },
+    "2": {
+     "right": 0.1574,
+     "interval": [
+      0.0556,
+      0.2685
+     ],
+     "right_by_run": [
+      6,
+      7,
+      4
+     ],
+     "kinds": {
+      "changed": {
+       "right": 0.0,
+       "old": 0.3667,
+       "unknown": 0.0,
+       "wrong": 0.6333
+      },
+      "one-step": {
+       "right": 0.3148,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 0.6852
+      },
+      "two-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 1.0
+      }
+     },
+     "seconds": 0.37,
+     "searches": 0,
+     "evidence_found": null
+    }
+   }
+  },
+  {
+   "id": "rag_tuned",
+   "name": "RAG + fine-tuned",
+   "versions": {
+    "1": {
+     "right": 0.6019,
+     "interval": [
+      0.4444,
+      0.75
+     ],
+     "right_by_run": [
+      19,
+      23,
+      23
+     ],
+     "kinds": {
+      "changed": {
+       "right": 0.9333,
+       "old": 0.0,
+       "unknown": 0.0667,
+       "wrong": 0.0
+      },
+      "one-step": {
+       "right": 0.6852,
+       "old": 0.0,
+       "unknown": 0.2593,
+       "wrong": 0.0556
+      },
+      "two-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.2917,
+       "wrong": 0.7083
+      }
+     },
+     "seconds": 0.44,
+     "searches": 1,
+     "evidence_found": 24
+    },
+    "2": {
+     "right": 0.5741,
+     "interval": [
+      0.4167,
+      0.7222
+     ],
+     "right_by_run": [
+      19,
+      22,
+      21
+     ],
+     "kinds": {
+      "changed": {
+       "right": 0.9,
+       "old": 0.0,
+       "unknown": 0.1,
+       "wrong": 0.0
+      },
+      "one-step": {
+       "right": 0.6481,
+       "old": 0.0,
+       "unknown": 0.3148,
+       "wrong": 0.037
+      },
+      "two-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.2917,
+       "wrong": 0.7083
+      }
+     },
+     "seconds": 0.45,
+     "searches": 1,
+     "evidence_found": 24
+    }
+   }
+  },
+  {
+   "id": "agent",
+   "name": "Agentic RAG",
+   "versions": {
+    "1": {
+     "right": 0.6389,
+     "interval": [
+      0.4722,
+      0.8056
+     ],
+     "right_by_run": [
+      23
+     ],
+     "kinds": {
+      "changed": {
+       "right": 1.0,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 0.0
+      },
+      "one-step": {
+       "right": 0.7222,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 0.2778
+      },
+      "two-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 1.0
+      }
+     },
+     "seconds": 1.63,
+     "searches": 1,
+     "evidence_found": 24
+    },
+    "2": {
+     "right": 0.6389,
+     "interval": [
+      0.4722,
+      0.8056
+     ],
+     "right_by_run": [
+      23
+     ],
+     "kinds": {
+      "changed": {
+       "right": 1.0,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 0.0
+      },
+      "one-step": {
+       "right": 0.7222,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 0.2778
+      },
+      "two-step": {
+       "right": 0.0,
+       "old": 0.0,
+       "unknown": 0.0,
+       "wrong": 1.0
+      }
+     },
+     "seconds": 1.65,
+     "searches": 1,
+     "evidence_found": 24
+    }
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "kind": "changed",
+   "question": "A dog keeps throwing up. Which room should I send it to?",
+   "answers": {
+    "1": "Green Room",
+    "2": "Blue Room"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The kitchen."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The kitchen."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Green Room"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Biscuit"
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Garden Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Kitchen Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Garden Room"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Garden Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Kitchen Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Garden Room"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Green Room"
+      },
+      {
+       "mark": "right",
+       "text": "Green Room"
+      },
+      {
+       "mark": "right",
+       "text": "Green Room"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Blue Room"
+      },
+      {
+       "mark": "right",
+       "text": "Blue Room"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The dog should be sent to the Green Room for a Biscuit visit. It will take 25 minutes. Odile leads these visits. For a Lantern overnight stay, ask the owner to bring the pet's own bowl. The night nurse checks on Lantern guests every 2 hours. A"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The dog should be sent to the Blue Room for its Biscuit visit. It will take 25 minutes. Odile leads these visits. For the Lantern guest, ask the owner to bring the pet's own bowl. The night nurse checks on the pets every 3 hours. A photo"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q03",
+   "kind": "one-step",
+   "question": "A cat came in after being sick on the carpet all morning. How long after the visit do we phone the owner?",
+   "answers": {
+    "1": "2 days",
+    "2": "2 days"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Within 24 hours."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Within 24 hours."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "4 days"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "9 days"
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "14 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "14 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "6 days"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "14 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "14 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "6 days"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "wrong",
+       "text": "4 days"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "wrong",
+       "text": "9 days"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The information is not clear enough to determine how long after the visit to phone the owner. Could you please provide more details about the type of animal that was sick?"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The information is not clear about how long after the visit to phone the owner. Could you please clarify which type of animal you're referring to?"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q05",
+   "kind": "changed",
+   "question": "How many days after a Velcro visit do we phone the owner?",
+   "answers": {
+    "1": "4 days",
+    "2": "9 days"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "7 days."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "7 days."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "4 days"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "9 days"
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "5 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "14 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "5 days"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "5 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "14 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "5 days"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "4 days"
+      },
+      {
+       "mark": "right",
+       "text": "4 days"
+      },
+      {
+       "mark": "right",
+       "text": "4 days"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "9 days"
+      },
+      {
+       "mark": "right",
+       "text": "9 days"
+      },
+      {
+       "mark": "right",
+       "text": "9 days"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The instructions state that we should phone the owner 4 days after a Velcro visit."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The instructions state that we should phone the owner 9 days after a Velcro visit."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q07",
+   "kind": "one-step",
+   "question": "An owner says their dog scratches itself all day. What should they bring along?",
+   "answers": {
+    "1": "the pet's usual brush",
+    "2": "the pet's usual brush"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Antibiotic ointment and flea/tick prevention."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Antibiotic ointment and flea/tick prevention."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Soft toy."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Soft toy."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Shed blanket"
+      },
+      {
+       "mark": "wrong",
+       "text": "a blanket"
+      },
+      {
+       "mark": "wrong",
+       "text": "a T-shirt"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Shed blanket"
+      },
+      {
+       "mark": "wrong",
+       "text": "a blanket"
+      },
+      {
+       "mark": "wrong",
+       "text": "a T-shirt"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "wrong",
+       "text": "T-shirt they have worn"
+      },
+      {
+       "mark": "wrong",
+       "text": "T-shirt they have worn"
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "wrong",
+       "text": "T-shirt they have worn"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The owner should bring a soft toy for Domino, a T-shirt for Umbrella, and the pet's own bowl for Lantern."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The owner should bring a soft toy for Domino, a T-shirt for Umbrella, and the pet's own bowl for Lantern."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q09",
+   "kind": "changed",
+   "question": "How long should I plan for a cat that needs its teeth cleaned?",
+   "answers": {
+    "1": "90 minutes",
+    "2": "75 minutes"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "A typical dental cleaning can take 30-60 minutes."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "A typical dental cleaning can take 30-60 minutes."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Plan 90 minutes for a Domino visit."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Plan 75 minutes for a Domino visit."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "45 minutes"
+      },
+      {
+       "mark": "wrong",
+       "text": "15 minutes"
+      },
+      {
+       "mark": "wrong",
+       "text": "30 minutes"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "45 minutes"
+      },
+      {
+       "mark": "wrong",
+       "text": "15 minutes"
+      },
+      {
+       "mark": "wrong",
+       "text": "30 minutes"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "90 minutes"
+      },
+      {
+       "mark": "right",
+       "text": "90 minutes"
+      },
+      {
+       "mark": "right",
+       "text": "90 minutes"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "75 minutes"
+      },
+      {
+       "mark": "right",
+       "text": "75 minutes"
+      },
+      {
+       "mark": "right",
+       "text": "75 minutes"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The duration for a cat that needs its teeth cleaned depends on the availability of rooms. Typically, a visit lasts about 90 minutes. If the room is occupied, they might need to borrow another room temporarily. The name \"Domino\" refers to the pattern on the floors where they stand during"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The duration for a cat that needs its teeth cleaned depends on the availability of rooms. Typically, a visit lasts about 75 minutes. If the room is occupied, they might need to borrow another room temporarily. The name \"Domino\" refers to the pattern on the floors where the cats stand"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q10",
+   "kind": "one-step",
+   "question": "What is the form number for a Domino visit?",
+   "answers": {
+    "1": "D-31",
+    "2": "D-31"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Form D-31"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Form D-31"
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "D-31"
+      },
+      {
+       "mark": "right",
+       "text": "D-31"
+      },
+      {
+       "mark": "right",
+       "text": "D-31"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "D-31"
+      },
+      {
+       "mark": "right",
+       "text": "D-31"
+      },
+      {
+       "mark": "right",
+       "text": "D-31"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "D-31"
+      },
+      {
+       "mark": "right",
+       "text": "D-31"
+      },
+      {
+       "mark": "right",
+       "text": "D-31"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "D-31"
+      },
+      {
+       "mark": "right",
+       "text": "D-31"
+      },
+      {
+       "mark": "right",
+       "text": "D-31"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The form number for a Domino visit is D-31. For more details, refer to the handbook section on Domino visits."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The form number for a Domino visit is D-31. For more details, refer to the handbook section on Domino visits."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q13",
+   "kind": "changed",
+   "question": "Which form goes with a Pogo visit?",
+   "answers": {
+    "1": "P-22",
+    "2": "P-58"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Form P-22."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Form P-58."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "P-25"
+      },
+      {
+       "mark": "wrong",
+       "text": "P-24"
+      },
+      {
+       "mark": "right",
+       "text": "P-22"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "P-25"
+      },
+      {
+       "mark": "wrong",
+       "text": "P-24"
+      },
+      {
+       "mark": "old",
+       "text": "P-22"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "P-22"
+      },
+      {
+       "mark": "right",
+       "text": "P-22"
+      },
+      {
+       "mark": "right",
+       "text": "P-22"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "P-58"
+      },
+      {
+       "mark": "right",
+       "text": "P-58"
+      },
+      {
+       "mark": "right",
+       "text": "P-58"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The form that goes with a Pogo visit is Form P-22. It should be filled out for each Pogo visit. Pogo visits typically take about 40 minutes and are scheduled in the Garden Room. Marek usually leads these visits."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The form that goes with a Pogo visit is Form P-58. Pogo visits involve filling out this form and noting any issues on a yellow sheet. They typically last about 40 minutes and take place in the Garden Room under the care of Marek."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q14",
+   "kind": "one-step",
+   "question": "A dog is limping. What should the owner bring to the visit?",
+   "answers": {
+    "1": "a short video of the pet walking",
+    "2": "a short video of the pet walking"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "X-rays."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "X-rays."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "A veterinarian may ask for a video of the dog walking before or after an examination if they suspect a sore leg."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "A veterinarian may ask for a video of the dog walking before or after an examination if they suspect a sore leg."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "the pet's record booklet"
+      },
+      {
+       "mark": "right",
+       "text": "a short video of the pet walking"
+      },
+      {
+       "mark": "wrong",
+       "text": "the pet's own litter tray"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "the pet's record booklet"
+      },
+      {
+       "mark": "right",
+       "text": "a short video of the pet walking"
+      },
+      {
+       "mark": "wrong",
+       "text": "the pet's own litter tray"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "a short video of the pet walking"
+      },
+      {
+       "mark": "right",
+       "text": "a short video of the pet walking"
+      },
+      {
+       "mark": "right",
+       "text": "a short video of the pet walking"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "a short video of the pet walking"
+      },
+      {
+       "mark": "right",
+       "text": "a short video of the pet walking"
+      },
+      {
+       "mark": "right",
+       "text": "a short video of the pet walking"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The owner should bring a short video of Pogo walking, the pet's usual brush if they have one, and phone the owner 3 days after a Pogo visit. For an Umbrella visit, ask the owner to bring the pet's usual brush and phone them 4 days later. For"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The owner should bring a video of Pogo walking, the folding ramp for Pogo visits, the usual brush for Velcro, and lint rollers for Velcro visits."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q16",
+   "kind": "one-step",
+   "question": "Where is the folding ramp for Pogo visits kept?",
+   "answers": {
+    "1": "behind the front desk",
+    "2": "behind the front desk"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Behind the front desk."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Behind the front desk."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "tall cupboard"
+      },
+      {
+       "mark": "right",
+       "text": "behind the front desk"
+      },
+      {
+       "mark": "wrong",
+       "text": "tall hallway closet"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "tall cupboard"
+      },
+      {
+       "mark": "right",
+       "text": "behind the front desk"
+      },
+      {
+       "mark": "wrong",
+       "text": "tall hallway closet"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "behind the front desk"
+      },
+      {
+       "mark": "right",
+       "text": "behind the front desk"
+      },
+      {
+       "mark": "right",
+       "text": "behind the front desk"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "behind the front desk"
+      },
+      {
+       "mark": "right",
+       "text": "behind the front desk"
+      },
+      {
+       "mark": "right",
+       "text": "behind the front desk"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The folding ramp for Pogo visits is behind the front desk. For paperwork, fill in form P-22. If needed, borrow from another animal's room."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The folding ramp for Pogo visits is behind the front desk. For paperwork, fill in form P-58. If needed, borrow from another animal's room."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q17",
+   "kind": "changed",
+   "question": "A family is bringing in their new puppy. What do we ask them to bring?",
+   "answers": {
+    "1": "adoption papers",
+    "2": "a photo of the pet's bed"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Food for the puppy."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Food for the puppy."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The family should bring the adoption papers for the new puppy."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "A family is bringing in their new puppy. We ask them to bring a photo of the pet's bed."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "its own bag"
+      },
+      {
+       "mark": "right",
+       "text": "its adoption papers"
+      },
+      {
+       "mark": "wrong",
+       "text": "the pet's own bowl"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "its own bag"
+      },
+      {
+       "mark": "old",
+       "text": "its adoption papers"
+      },
+      {
+       "mark": "wrong",
+       "text": "the pet's own bowl"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "the adoption papers"
+      },
+      {
+       "mark": "right",
+       "text": "the adoption papers"
+      },
+      {
+       "mark": "right",
+       "text": "the adoption papers"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "a photo of the pet's bed"
+      },
+      {
+       "mark": "right",
+       "text": "a photo of the pet's bed"
+      },
+      {
+       "mark": "right",
+       "text": "a photo of the pet's bed"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The family should bring the adoption papers for the puppy during its Acorn visit. For the Lantern overnight stay, they should also provide the pet's own bowl."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The family should bring an Acorn (first visit for a puppy or kitten) before and after the visit, asking them to bring a photo of the pet's bed. They should also bring a lantern (overnight stay) before and after the overnight stay, asking the owners to bring the pet's"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q19",
+   "kind": "one-step",
+   "question": "Which form is used for an Acorn visit?",
+   "answers": {
+    "1": "A-03",
+    "2": "A-03"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Form A-03"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Form A-03"
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "A-03"
+      },
+      {
+       "mark": "right",
+       "text": "A-03"
+      },
+      {
+       "mark": "right",
+       "text": "A-03"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "A-03"
+      },
+      {
+       "mark": "right",
+       "text": "A-03"
+      },
+      {
+       "mark": "right",
+       "text": "A-03"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "A-03"
+      },
+      {
+       "mark": "right",
+       "text": "A-03"
+      },
+      {
+       "mark": "right",
+       "text": "A-03"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "A-03"
+      },
+      {
+       "mark": "right",
+       "text": "A-03"
+      },
+      {
+       "mark": "right",
+       "text": "A-03"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The form used for an Acorn visit is Form A-03. It goes into a mint folder. If the Acorn lead is away, the Marble lead covers."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The form used for an Acorn visit is Form A-03. It goes into a mint folder. If the Acorn lead is away, the Marble lead covers."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q21",
+   "kind": "changed",
+   "question": "Who leads Compass visits?",
+   "answers": {
+    "1": "Samir",
+    "2": "Hana"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Compass visits are led by Dr. Emily Carter."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Compass visits are led by Dr. Emily Carter."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Samir leads Compass visits."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Hana leads every Compass visit."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Samir"
+      },
+      {
+       "mark": "right",
+       "text": "Samir"
+      },
+      {
+       "mark": "right",
+       "text": "Samir"
+      }
+     ],
+     "2": [
+      {
+       "mark": "old",
+       "text": "Samir"
+      },
+      {
+       "mark": "old",
+       "text": "Samir"
+      },
+      {
+       "mark": "old",
+       "text": "Samir"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Samir"
+      },
+      {
+       "mark": "right",
+       "text": "Samir"
+      },
+      {
+       "mark": "right",
+       "text": "Samir"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Hana"
+      },
+      {
+       "mark": "right",
+       "text": "Hana"
+      },
+      {
+       "mark": "right",
+       "text": "Hana"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Compass visits are led by Samir. He handles all Compass visits at the Harbour Room, which take approximately 10 minutes. For each visit, fill out form C-19 and place Compass notes in a blue folder."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Hana leads all Compass visits at the Harbour Room. They fit microchips and fill out form C-19. Compass visits take about 10 minutes."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q22",
+   "kind": "one-step",
+   "question": "An owner wants their cat chipped in case it gets lost. How long does that take?",
+   "answers": {
+    "1": "10 minutes",
+    "2": "10 minutes"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "It depends on the clinic's policies and procedures. Typically, it takes about 15-30 minutes."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "It depends on the clinic's policies and procedures. Typically, it takes about 15-30 minutes."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Five days."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Five days."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "5 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "50 minutes"
+      },
+      {
+       "mark": "wrong",
+       "text": "5 minutes"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "5 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "50 minutes"
+      },
+      {
+       "mark": "wrong",
+       "text": "5 minutes"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Chipping your cat typically involves bringing proof of address if using a microchip service like Compass. For nail trims, an old towel is needed before and after the visit. Overnight stays require bringing the pet's own bowl, and the night nurse checks on them every two hours. Photos should be sent"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The time required varies by type of microchip: - **Compass**: 5 days after the visit - **Marble**: 11 days after the visit - **Umbrella**: 13 days after the visit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q24",
+   "kind": "one-step",
+   "question": "What shape is the collar tag a dog gets when it is chipped?",
+   "answers": {
+    "1": "star",
+    "2": "star"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Circular or oval."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Circular or oval."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Star-shaped."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Star-shaped."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "circle"
+      },
+      {
+       "mark": "wrong",
+       "text": "circle"
+      },
+      {
+       "mark": "wrong",
+       "text": "circle"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "circle"
+      },
+      {
+       "mark": "wrong",
+       "text": "circle"
+      },
+      {
+       "mark": "wrong",
+       "text": "circle"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "right",
+       "text": "star"
+      },
+      {
+       "mark": "right",
+       "text": "star"
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "right",
+       "text": "star"
+      },
+      {
+       "mark": "right",
+       "text": "star"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The collar tag for a dog that has been chipped is typically shaped like a star."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The collar tag for a dog that has been chipped is typically shaped like a star."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q25",
+   "kind": "changed",
+   "question": "Which colour folder holds Teacup notes?",
+   "answers": {
+    "1": "silver",
+    "2": "pink"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Silver folder."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Pink folder."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "purple"
+      },
+      {
+       "mark": "wrong",
+       "text": "red"
+      },
+      {
+       "mark": "right",
+       "text": "silver"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "purple"
+      },
+      {
+       "mark": "wrong",
+       "text": "red"
+      },
+      {
+       "mark": "old",
+       "text": "silver"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "silver"
+      },
+      {
+       "mark": "right",
+       "text": "silver"
+      },
+      {
+       "mark": "right",
+       "text": "silver"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "pink"
+      },
+      {
+       "mark": "right",
+       "text": "pink"
+      },
+      {
+       "mark": "right",
+       "text": "pink"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The silver folder holds Teacup notes. The blue folder holds Compass notes."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The pink folder holds Teacup notes. The blue folder holds Compass notes."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q26",
+   "kind": "one-step",
+   "question": "A fourteen-year-old cat is here for its check-up. What music do we play?",
+   "answers": {
+    "1": "piano music",
+    "2": "piano music"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Piano music."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "We play piano music during Teacup visits."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Classical Music"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Classical Music"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "We should play piano music during Teacup visits."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "We should play piano music during Teacup visits."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q29",
+   "kind": "changed",
+   "question": "A cat is staying the night. How often does the nurse look in on it?",
+   "answers": {
+    "1": "every 2 hours",
+    "2": "every 3 hours"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Every 2 hours."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Every 3 hours."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Every 2 hours"
+      },
+      {
+       "mark": "right",
+       "text": "Every 2 hours"
+      },
+      {
+       "mark": "right",
+       "text": "Every 2 hours"
+      }
+     ],
+     "2": [
+      {
+       "mark": "old",
+       "text": "Every 2 hours"
+      },
+      {
+       "mark": "old",
+       "text": "Every 2 hours"
+      },
+      {
+       "mark": "old",
+       "text": "Every 2 hours"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "right",
+       "text": "Every 2 hours"
+      },
+      {
+       "mark": "right",
+       "text": "every 2 hours"
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "right",
+       "text": "Every 3 hours"
+      },
+      {
+       "mark": "right",
+       "text": "3 hours"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The nurse checks on the cat every 2 hours during its overnight stay. They also send photos of the cat at 8 PM."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The nurse checks on the cat every 3 hours during its overnight stay. They also send photos of the cat at 8 PM."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q30",
+   "kind": "one-step",
+   "question": "When do we send a photo to an owner whose dog is sleeping at the clinic?",
+   "answers": {
+    "1": "8 pm",
+    "2": "8 pm"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "When the owner requests it or when the animal needs immediate attention."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "When the owner requests it or when the animal needs immediate attention."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "At 8 pm."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "At 8 pm."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "11 pm"
+      },
+      {
+       "mark": "wrong",
+       "text": "Night visits"
+      },
+      {
+       "mark": "wrong",
+       "text": "Night visits"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "11 pm"
+      },
+      {
+       "mark": "wrong",
+       "text": "Night visits"
+      },
+      {
+       "mark": "wrong",
+       "text": "Night visits"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "right",
+       "text": "8 pm"
+      },
+      {
+       "mark": "right",
+       "text": "8 pm"
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The best match for your question is about Acorn pets. You should ask Acorn owners to bring the adoption papers and phone them 7 days after an Acorn visit. Then, post the Bumblebee reminder card 3 weeks before the visit."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The best match for your question is about Acorn pets. For Acorns, ask owners to bring a photo of the pet's bed before and after the visit. You should phone the owner 7 days after the visit. Each Acorn pet's paw print goes on the hallway wall."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q32",
+   "kind": "one-step",
+   "question": "What colour folder do Lantern notes go in?",
+   "answers": {
+    "1": "black",
+    "2": "black"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Lantern notes go in a yellow folder."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Lantern notes go in a yellow folder."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Black folder."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Black folder."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "black"
+      },
+      {
+       "mark": "right",
+       "text": "black"
+      },
+      {
+       "mark": "right",
+       "text": "black"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "black"
+      },
+      {
+       "mark": "right",
+       "text": "black"
+      },
+      {
+       "mark": "right",
+       "text": "black"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "black"
+      },
+      {
+       "mark": "right",
+       "text": "black"
+      },
+      {
+       "mark": "right",
+       "text": "black"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "black"
+      },
+      {
+       "mark": "right",
+       "text": "black"
+      },
+      {
+       "mark": "right",
+       "text": "black"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Lantern notes should be placed in a black folder."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Lantern notes should be placed in a black folder."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q33",
+   "kind": "changed",
+   "question": "How many minutes do I plan for a Bumblebee visit?",
+   "answers": {
+    "1": "20 minutes",
+    "2": "12 minutes"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Plan 20 minutes for a Bumblebee visit."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "12 minutes."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "20"
+      },
+      {
+       "mark": "right",
+       "text": "20"
+      },
+      {
+       "mark": "wrong",
+       "text": "55"
+      }
+     ],
+     "2": [
+      {
+       "mark": "old",
+       "text": "20"
+      },
+      {
+       "mark": "old",
+       "text": "20"
+      },
+      {
+       "mark": "wrong",
+       "text": "55"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "20"
+      },
+      {
+       "mark": "right",
+       "text": "20 minutes"
+      },
+      {
+       "mark": "right",
+       "text": "20"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "12"
+      },
+      {
+       "mark": "right",
+       "text": "12 minutes"
+      },
+      {
+       "mark": "right",
+       "text": "12"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The standard plan for a Bumblebee visit at the Moonwhisker Animal Clinic is 20 minutes. However, if the Meadow Room is full, they will use the Umbrella room temporarily. If the Bumblebee lead is unavailable, Velcro leads cover. It's recommended that the"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The standard plan for a Bumblebee visit at the Moonwhisker Animal Clinic is approximately 12 minutes. However, if the Meadow Room is full, they might need to borrow the Umbrella room temporarily. If the Bumblebee lead is unavailable, another lead like Velcro could cover"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q34",
+   "kind": "one-step",
+   "question": "How early do we post the reminder card for a dog's annual jab?",
+   "answers": {
+    "1": "3 weeks before the visit",
+    "2": "3 weeks before the visit"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The clinic does not specify an exact time but recommends posting it at least 2 weeks before the appointment date."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The clinic does not specify an exact time but recommends posting it at least 2 weeks before the appointment date."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "10 days"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Three weeks before the visit."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "1 week before the visit"
+      },
+      {
+       "mark": "wrong",
+       "text": "5 days before the visit"
+      },
+      {
+       "mark": "wrong",
+       "text": "6 days before the visit"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "1 week before the visit"
+      },
+      {
+       "mark": "wrong",
+       "text": "5 days before the visit"
+      },
+      {
+       "mark": "wrong",
+       "text": "6 days before the visit"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "3 weeks before the visit"
+      },
+      {
+       "mark": "right",
+       "text": "3 weeks before the visit"
+      },
+      {
+       "mark": "right",
+       "text": "3 weeks before the visit"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "3 weeks before the visit"
+      },
+      {
+       "mark": "right",
+       "text": "3 weeks before the visit"
+      },
+      {
+       "mark": "right",
+       "text": "3 weeks before the visit"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The earliest reminder card should be posted 3 weeks before the annual Bumblebee vaccination. For other pets like Teacups and Acorns, there is no specific mention of posting reminders earlier than their respective follow-ups."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The earliest reminder card should be posted 3 weeks before the annual Bumblebee vaccination visit. For other pets like Teacups and Acorns, there is no specific mention of posting reminders earlier than their scheduled visits."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q37",
+   "kind": "one-step",
+   "question": "A dog's claws are too long. How much time should I book?",
+   "answers": {
+    "1": "15 minutes",
+    "2": "15 minutes"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "50 minutes"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "40 minutes"
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "15 minutes"
+      },
+      {
+       "mark": "wrong",
+       "text": "50 minutes"
+      },
+      {
+       "mark": "wrong",
+       "text": "30 minutes"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "15 minutes"
+      },
+      {
+       "mark": "wrong",
+       "text": "50 minutes"
+      },
+      {
+       "mark": "wrong",
+       "text": "30 minutes"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The information is incomplete. Could you please specify which type of claw issue you're referring to - Velcro, Pogo, or Acorn? Once I have that detail, I'll be able to provide you with the correct booking duration."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The length of time needed depends on the type of claw issue your dog has. For example, if it's related to itchiness, you might need to schedule a consultation with Velcro. If it involves sore legs, you could have a Pogo visit. Each type requires specific preparation and timing as"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q39",
+   "kind": "one-step",
+   "question": "Which form do we use for Marble visits?",
+   "answers": {
+    "1": "M-16",
+    "2": "M-16"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Form M-16."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Form M-16."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "M-16"
+      },
+      {
+       "mark": "right",
+       "text": "M-16"
+      },
+      {
+       "mark": "wrong",
+       "text": "F-16"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "M-16"
+      },
+      {
+       "mark": "right",
+       "text": "M-16"
+      },
+      {
+       "mark": "wrong",
+       "text": "F-16"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "M-16"
+      },
+      {
+       "mark": "right",
+       "text": "M-16"
+      },
+      {
+       "mark": "right",
+       "text": "M-16"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "M-16"
+      },
+      {
+       "mark": "right",
+       "text": "M-16"
+      },
+      {
+       "mark": "right",
+       "text": "M-16"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The form used for Marble visits at the Moonwhisker Animal Clinic is M-16. It goes into a turquoise folder. Marble visits take place in the Pebble Room, lasting 15 minutes. Femi always leads these visits."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The form used for Marble visits at the Moonwhisker Animal Clinic is M-16. It goes into a turquoise folder. Marble visits take place in the Pebble Room, lasting 15 minutes. Femi always leads these visits."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q42",
+   "kind": "one-step",
+   "question": "An owner worries that their dog is too heavy. Where is the big scale?",
+   "answers": {
+    "1": "next to the back door",
+    "2": "next to the back door"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The big scale is at the Moonwhisker Animal Clinic."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The big scale is at the Moonwhisker Animal Clinic."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Next to the back door."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Next to the back door."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Tall Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Tall Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Tall Room"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Tall Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Tall Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Tall Room"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "next to the back door"
+      },
+      {
+       "mark": "right",
+       "text": "next to the back door"
+      },
+      {
+       "mark": "right",
+       "text": "next to the back door"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "next to the back door"
+      },
+      {
+       "mark": "right",
+       "text": "next to the back door"
+      },
+      {
+       "mark": "right",
+       "text": "next to the back door"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The big scale for Saffron visits is next to the back door."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The big scale for Saffron visits is next to the back door."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q43",
+   "kind": "one-step",
+   "question": "What form goes with a Saffron visit?",
+   "answers": {
+    "1": "S-25",
+    "2": "S-25"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Form S-25."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Form S-25."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "S-25"
+      },
+      {
+       "mark": "right",
+       "text": "S-25"
+      },
+      {
+       "mark": "right",
+       "text": "S-25"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "S-25"
+      },
+      {
+       "mark": "right",
+       "text": "S-25"
+      },
+      {
+       "mark": "right",
+       "text": "S-25"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "S-25"
+      },
+      {
+       "mark": "right",
+       "text": "S-25"
+      },
+      {
+       "mark": "right",
+       "text": "S-25"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "S-25"
+      },
+      {
+       "mark": "right",
+       "text": "S-25"
+      },
+      {
+       "mark": "right",
+       "text": "S-25"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "A Saffron visit involves a weight check. You should fill out form S-25 for each visit. The room is the Orchard Room, and it takes about 55 minutes. Noor leads all Saffron visits."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "A Saffron visit involves a weight check. You should fill out form S-25 for each visit. The room is the Orchard Room, and it takes about 55 minutes. Noor leads all Saffron visits."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q45",
+   "kind": "changed",
+   "question": "A cat was terrified the whole time it was here. How many days later do we phone the owner?",
+   "answers": {
+    "1": "8 days",
+    "2": "13 days"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "8 days later."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "13 days"
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "14 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "14 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "6 days"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "14 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "14 days"
+      },
+      {
+       "mark": "wrong",
+       "text": "6 days"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "right",
+       "text": "8 days"
+      },
+      {
+       "mark": "right",
+       "text": "8 days"
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "right",
+       "text": "13 days"
+      },
+      {
+       "mark": "right",
+       "text": "13 days"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Based on the information provided: - For a Marble visit, phone the owner 11 days after the visit. - For a Bumblebee visit, phone the owner 10 days after the visit. - For an Umbrella visit, phone the owner 8 days after the visit."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Based on the information provided: - For a Marble visit, phone the owner 11 days after the visit. - For a Bumblebee visit, phone the owner 10 days after the visit. - For an Umbrella visit, phone the owner 13 days after the visit."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q46",
+   "kind": "one-step",
+   "question": "A dog is scared of the clinic. Which door should it use?",
+   "answers": {
+    "1": "side door",
+    "2": "side door"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The one with treats inside."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The one with treats inside."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Side door."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Side door."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Garden Door"
+      },
+      {
+       "mark": "wrong",
+       "text": "Front door"
+      },
+      {
+       "mark": "wrong",
+       "text": "Gate 14"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Garden Door"
+      },
+      {
+       "mark": "wrong",
+       "text": "Front door"
+      },
+      {
+       "mark": "wrong",
+       "text": "Gate 14"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "side door"
+      },
+      {
+       "mark": "right",
+       "text": "side door"
+      },
+      {
+       "mark": "right",
+       "text": "side door"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "side door"
+      },
+      {
+       "mark": "right",
+       "text": "side door"
+      },
+      {
+       "mark": "right",
+       "text": "side door"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "The dog should use the side door if it came in as an Umbrella visit. Otherwise, it should go through the Biscuit door."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "The dog should use the side door if it came in as an Umbrella visit. Otherwise, it should go through the Biscuit door."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q48",
+   "kind": "one-step",
+   "question": "What should Umbrella owners bring?",
+   "answers": {
+    "1": "a T-shirt they have worn",
+    "2": "a T-shirt they have worn"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Umbrella owners should bring a T-shirt they have worn for their Umbrella visit."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Umbrella owners should bring a T-shirt they have worn for their Umbrella visit."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "an umbrella"
+      },
+      {
+       "mark": "wrong",
+       "text": "an umbrella blanket"
+      },
+      {
+       "mark": "wrong",
+       "text": "an umbrella"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "an umbrella"
+      },
+      {
+       "mark": "wrong",
+       "text": "an umbrella blanket"
+      },
+      {
+       "mark": "wrong",
+       "text": "an umbrella"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "a T-shirt they have worn"
+      },
+      {
+       "mark": "right",
+       "text": "a T-shirt they have worn"
+      },
+      {
+       "mark": "right",
+       "text": "a T-shirt they have worn"
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "a T-shirt they have worn"
+      },
+      {
+       "mark": "right",
+       "text": "a T-shirt they have worn"
+      },
+      {
+       "mark": "right",
+       "text": "a T-shirt they have worn"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "right",
+       "text": "Umbrella owners should bring a T-shirt they have worn before and after an Umbrella visit. They also need to fill out form U-11 and keep notes in a brown folder. The Umbrella visit is specifically for nervous pets that provide them with a place to rest."
+      }
+     ],
+     "2": [
+      {
+       "mark": "right",
+       "text": "Umbrella owners should bring a T-shirt they have worn before and after an Umbrella visit, fill out form U-11, and keep notes in a brown folder. They also come in through the side door."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q49",
+   "kind": "two-step",
+   "question": "The room for Biscuit visits is full. Which room do we use instead?",
+   "answers": {
+    "1": "Pebble Room",
+    "2": "Pebble Room"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "We use the room for Fido's visits instead."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "We use the room for Fido's visits instead."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The Marble room is used instead."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The Marble room is used instead."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Library Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Library Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Library Room"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Library Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Library Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Library Room"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Green Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Green Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Green Room"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Blue Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Blue Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Blue Room"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "If Biscuit's room is full, it will be covered by either the Teacup or Marble lead depending on their availability. If both are busy, they might borrow from the Biscuit room. For future reference, always check if there's another available room before planning any animal's visit"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "If Biscuit's room is full, it will be covered by either the Teacup or Marble lead depending on their availability. If both are busy, they might borrow from the Biscuit room. For future reference, always check if there's another available room before planning any animal's visit"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q50",
+   "kind": "two-step",
+   "question": "A dog is here because it keeps scratching, but the person who leads those visits is away. Who covers?",
+   "answers": {
+    "1": "Ines",
+    "2": "Ines"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The clinic's staff covers for the absent visitor."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The clinic's staff covers for the absent visitor."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Domino covers."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Domino covers."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Domino"
+      },
+      {
+       "mark": "wrong",
+       "text": "Domino"
+      },
+      {
+       "mark": "wrong",
+       "text": "Domino"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Domino"
+      },
+      {
+       "mark": "wrong",
+       "text": "Domino"
+      },
+      {
+       "mark": "wrong",
+       "text": "Domino"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Velcro covers if its own room is full or if the Velcro lead is away."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Velcro covers if its own room is full or if the Velcro lead is away."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q52",
+   "kind": "two-step",
+   "question": "Who covers a Pogo visit when its lead is away?",
+   "answers": {
+    "1": "Yuki",
+    "2": "Yuki"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The clinic's staff covers for a Pogo visit if its lead is away."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The clinic's staff covers for a Pogo visit if its lead is away."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The Bumblebee lead covers a Pogo visit when its lead is away."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The Bumblebee lead covers a Pogo visit when its lead is away."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The Bumblebee nurse"
+      },
+      {
+       "mark": "wrong",
+       "text": "The Bumblebee lead covers."
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The Bumblebee nurse"
+      },
+      {
+       "mark": "wrong",
+       "text": "The Bumblebee lead covers."
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Bumblebee"
+      },
+      {
+       "mark": "wrong",
+       "text": "Bumblebee"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Bumblebee"
+      },
+      {
+       "mark": "wrong",
+       "text": "Bumblebee"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The Pogo visit has several backup plans depending on who is leading: 1. If the Pogo lead is away, the Bumblebee lead will cover the Pogo visit. 2. If the Saffron lead is away, the Compass lead will cover the Saffron visit. 3."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The Pogo visit has several backup plans depending on who is leading: 1. If the Pogo lead is away, the Bumblebee lead will cover the Pogo visit. 2. If the Saffron lead is away, the Compass lead will cover the Saffron visit. 3."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q54",
+   "kind": "two-step",
+   "question": "A cat is here to be chipped, but the usual room is full. Which room can we borrow?",
+   "answers": {
+    "1": "Meadow Room",
+    "2": "Meadow Room"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The waiting room."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The waiting room."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Domino."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Domino."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Garden Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Cloud Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Cloud Room"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Garden Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Cloud Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Cloud Room"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Domino"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Domino"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The Marble room can be borrowed if the Biscuit lead is away."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The Marble room can be borrowed if the Biscuit lead is away."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q55",
+   "kind": "two-step",
+   "question": "The Teacup lead is away today. Who covers?",
+   "answers": {
+    "1": "Noor",
+    "2": "Noor"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The Saffron lead covers."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The Saffron lead covers."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Elif"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Elif"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Saffron"
+      },
+      {
+       "mark": "wrong",
+       "text": "Saffron"
+      },
+      {
+       "mark": "wrong",
+       "text": "Saffron"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Saffron"
+      },
+      {
+       "mark": "wrong",
+       "text": "Saffron"
+      },
+      {
+       "mark": "wrong",
+       "text": "Saffron"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Teacup leads cover if their room is full. They borrow from other rooms as needed. For example, if the Teacup lead is away, they might borrow from the Velcro room. If that's also full, they would then borrow from the Saffron room. Similarly, if"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Teacup leads cover if their room is full. They borrow from other rooms as needed. For example, if the Teacup lead is away, they might borrow from the Velcro room. If that's also full, they would then borrow from the Saffron room. Similarly, if"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q56",
+   "kind": "two-step",
+   "question": "A dog needs to stay the night, but the usual room is full. Where can it go?",
+   "answers": {
+    "1": "Copper Room",
+    "2": "Copper Room"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The kennel."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The kennel."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "A Lantern visit can borrow the Domino room if the Lantern lead is away."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "A Lantern visit can borrow the Domino room if the Lantern lead is away."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Garden Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Garden Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Cloud Room"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Garden Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Garden Room"
+      },
+      {
+       "mark": "wrong",
+       "text": "Cloud Room"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "wrong",
+       "text": "Owl Room"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "wrong",
+       "text": "Owl Room"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The Lantern room is available if the regular room is full. It's recommended that the owner brings the pet's own bowl during the Lantern visit. Henrik leads these visits, which take about 30 minutes. Lantern visitors typically stay in the Owl Room."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The Lantern room is available if the regular room is full. It's recommended that the owner brings the pet's own bowl during the Lantern visit. Henrik leads these visits, which take about 30 minutes. Lantern visitors typically stay in the Owl Room."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q58",
+   "kind": "two-step",
+   "question": "A cat needs its claws cut, but the person who leads those visits is away. Who steps in?",
+   "answers": {
+    "1": "Henrik",
+    "2": "Henrik"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The nurse or vet technician at the clinic can step in to perform this task."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The nurse or vet technician at the clinic can step in to perform this task."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The Pogo lead covers."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The Pogo lead covers."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Pogo"
+      },
+      {
+       "mark": "wrong",
+       "text": "Pogo"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Pogo"
+      },
+      {
+       "mark": "wrong",
+       "text": "Pogo"
+      },
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "The Acorn lead will cover if the Compass lead is away."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "The Acorn lead will cover if the Compass lead is away."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "q60",
+   "kind": "two-step",
+   "question": "The person who leads Umbrella visits is away. Who covers for them?",
+   "answers": {
+    "1": "Odile",
+    "2": "Odile"
+   },
+   "replies": {
+    "plain": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      }
+     ]
+    },
+    "rag": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Elif leads every Umbrella visit."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Elif leads every Umbrella visit."
+      }
+     ]
+    },
+    "tuned": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Elif"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Elif"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      },
+      {
+       "mark": "wrong",
+       "text": "Femi"
+      }
+     ]
+    },
+    "rag_tuned": {
+     "1": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "wrong",
+       "text": "Elif"
+      },
+      {
+       "mark": "wrong",
+       "text": "Biscuit"
+      }
+     ],
+     "2": [
+      {
+       "mark": "unknown",
+       "text": "I do not know."
+      },
+      {
+       "mark": "wrong",
+       "text": "Elif"
+      },
+      {
+       "mark": "wrong",
+       "text": "Biscuit"
+      }
+     ]
+    },
+    "agent": {
+     "1": [
+      {
+       "mark": "wrong",
+       "text": "Elif leads every Umbrella visit."
+      }
+     ],
+     "2": [
+      {
+       "mark": "wrong",
+       "text": "Elif leads every Umbrella visit."
+      }
+     ]
+    }
+   }
+  }
+ ]
 }

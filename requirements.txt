@@ -1,0 +1,6 @@
+# Only for the experiment in experiment/. The website itself needs nothing.
+torch
+transformers
+peft
+accelerate
+pytest

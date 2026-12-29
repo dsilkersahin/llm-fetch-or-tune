@@ -1,12 +1,12 @@
 // The whole pipeline: how does RAG work from end to end?
 import { bar } from "../charts.js";
 import { loadData } from "../data.js";
+import { filmSteps, showFilm } from "../film-kit.js";
 import { term } from "../glossary.js";
 import { runPipeline } from "../lib/pipeline.js";
-import { SCENES, filmPlayer, filmStory } from "../pipeline-film.js";
-import { player } from "../player.js";
+import { RAG_FILM, filmStory } from "../pipeline-film.js";
 
-export const STEPS = SCENES.map(({ name, caption, seconds }, scene) => ({ scene, seconds: seconds + 1.5, caption: `<strong>${name}.</strong> ${caption}` }));
+export const STEPS = filmSteps(RAG_FILM);
 
 // The questions to try. The guesses are ours: what a model might say from everyday text.
 export const EXAMPLES = [
@@ -52,10 +52,7 @@ async function load() {
 }
 
 async function drawFilm(place) {
-  const story = filmStory(await load());
-  place.innerHTML = `<div class="steps"></div><div class="stage film"></div>`;
-  const show = filmPlayer(place.querySelector(".stage"), story);
-  player(place.querySelector(".steps"), STEPS, ({ scene }) => show(scene));
+  showFilm(place, RAG_FILM, filmStory(await load()));
 }
 
 // A vector as cells. The numbers are also given as text, for screen readers.

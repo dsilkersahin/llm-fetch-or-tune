@@ -1,0 +1,92 @@
+k = 3. Training questions with all evidence found: {3: 18, 5: 18} of 24
+tuned, seed 0: 564 examples
+  epoch 1/10  loss 1.5568  35s
+  epoch 2/10  loss 0.3446  70s
+  epoch 3/10  loss 0.2082  103s
+  epoch 4/10  loss 0.1522  136s
+  epoch 5/10  loss 0.1284  168s
+  epoch 6/10  loss 0.1184  201s
+  epoch 7/10  loss 0.1135  235s
+  epoch 8/10  loss 0.1049  267s
+  epoch 9/10  loss 0.1025  299s
+  epoch 10/10  loss 0.097  331s
+{'examples': 564, 'epochs': 10, 'losses': [1.5568, 0.3446, 0.2082, 0.1522, 0.1284, 0.1184, 0.1135, 0.1049, 0.1025, 0.097], 'seconds': 333, 'trained_numbers': 18464768, 'gpu_gb': 3.8}
+tuned, seed 1: 564 examples
+  epoch 1/10  loss 1.5572  33s
+  epoch 2/10  loss 0.3456  65s
+  epoch 3/10  loss 0.2278  98s
+  epoch 4/10  loss 0.1569  130s
+  epoch 5/10  loss 0.1327  162s
+  epoch 6/10  loss 0.118  196s
+  epoch 7/10  loss 0.1113  237s
+  epoch 8/10  loss 0.1057  277s
+  epoch 9/10  loss 0.1026  310s
+  epoch 10/10  loss 0.0984  344s
+{'examples': 564, 'epochs': 10, 'losses': [1.5572, 0.3456, 0.2278, 0.1569, 0.1327, 0.118, 0.1113, 0.1057, 0.1026, 0.0984], 'seconds': 344, 'trained_numbers': 18464768, 'gpu_gb': 3.8}
+tuned, seed 2: 564 examples
+  epoch 1/10  loss 1.5513  34s
+  epoch 2/10  loss 0.3481  66s
+  epoch 3/10  loss 0.2117  98s
+  epoch 4/10  loss 0.1469  130s
+  epoch 5/10  loss 0.1316  162s
+  epoch 6/10  loss 0.1185  194s
+  epoch 7/10  loss 0.1111  226s
+  epoch 8/10  loss 0.1057  259s
+  epoch 9/10  loss 0.1031  291s
+  epoch 10/10  loss 0.0969  323s
+{'examples': 564, 'epochs': 10, 'losses': [1.5513, 0.3481, 0.2117, 0.1469, 0.1316, 0.1185, 0.1111, 0.1057, 0.1031, 0.0969], 'seconds': 323, 'trained_numbers': 18464768, 'gpu_gb': 3.8}
+rag_tuned, seed 0: 660 examples
+  epoch 1/10  loss 1.3541  60s
+  epoch 2/10  loss 0.3262  116s
+  epoch 3/10  loss 0.198  173s
+  epoch 4/10  loss 0.1417  233s
+  epoch 5/10  loss 0.1226  292s
+  epoch 6/10  loss 0.1118  350s
+  epoch 7/10  loss 0.1041  408s
+  epoch 8/10  loss 0.1021  466s
+  epoch 9/10  loss 0.0974  523s
+  epoch 10/10  loss 0.093  582s
+{'examples': 660, 'epochs': 10, 'losses': [1.3541, 0.3262, 0.198, 0.1417, 0.1226, 0.1118, 0.1041, 0.1021, 0.0974, 0.093], 'seconds': 582, 'trained_numbers': 18464768, 'gpu_gb': 3.9}
+rag_tuned, seed 1: 660 examples
+  epoch 1/10  loss 1.3588  59s
+  epoch 2/10  loss 0.3176  116s
+  epoch 3/10  loss 0.2035  173s
+  epoch 4/10  loss 0.1493  230s
+  epoch 5/10  loss 0.1241  289s
+  epoch 6/10  loss 0.1096  347s
+  epoch 7/10  loss 0.1039  406s
+  epoch 8/10  loss 0.0997  463s
+  epoch 9/10  loss 0.0951  522s
+  epoch 10/10  loss 0.09  579s
+{'examples': 660, 'epochs': 10, 'losses': [1.3588, 0.3176, 0.2035, 0.1493, 0.1241, 0.1096, 0.1039, 0.0997, 0.0951, 0.09], 'seconds': 579, 'trained_numbers': 18464768, 'gpu_gb': 3.9}
+rag_tuned, seed 2: 660 examples
+  epoch 1/10  loss 1.3741  57s
+  epoch 2/10  loss 0.3182  115s
+  epoch 3/10  loss 0.2012  175s
+  epoch 4/10  loss 0.1517  235s
+  epoch 5/10  loss 0.1302  294s
+  epoch 6/10  loss 0.114  354s
+  epoch 7/10  loss 0.1045  414s
+  epoch 8/10  loss 0.0993  472s
+  epoch 9/10  loss 0.096  530s
+  epoch 10/10  loss 0.0903  590s
+{'examples': 660, 'epochs': 10, 'losses': [1.3741, 0.3182, 0.2012, 0.1517, 0.1302, 0.114, 0.1045, 0.0993, 0.096, 0.0903], 'seconds': 590, 'trained_numbers': 18464768, 'gpu_gb': 3.9}
+k = 3. Training questions with all evidence found: {3: 18, 5: 18} of 24
+plain-0-v1: done
+plain-0-v2: done
+rag-0-v1: done
+rag-0-v2: done
+tuned-0-v1: done
+tuned-0-v2: done
+tuned-1-v1: done
+tuned-1-v2: done
+tuned-2-v1: done
+tuned-2-v2: done
+rag_tuned-0-v1: done
+rag_tuned-0-v2: done
+rag_tuned-1-v1: done
+rag_tuned-1-v2: done
+rag_tuned-2-v1: done
+rag_tuned-2-v2: done
+agent-0-v1: done
+agent-0-v2: done

@@ -1,28 +1,17 @@
 // Know when to stop: when should an agent stop looking?
+import { STOP_FILM, agentStory } from "../agent-film.js";
 import { loadData } from "../data.js";
+import { filmSteps, showFilm } from "../film-kit.js";
 import { term } from "../glossary.js";
-import { runAgent, twoStepPlan } from "../lib/agent.js";
+import { MISSING, runAgent, twoStepPlan } from "../lib/agent.js";
 import { sectionSearch } from "../lib/prompt.js";
-import { player } from "../player.js";
-import { showCards, traceCards, traceList } from "../trace.js";
+import { traceCards, traceList } from "../trace.js";
 
 export const K = 3;
-// The handbook says nothing about prices. The rewordings are ours.
-export const MISSING = {
-  question: "How much does a Biscuit visit cost?",
-  plan: [{ query: "How much does a Biscuit visit cost?", goal: null,
-    retries: ["Biscuit visit price", "Biscuit visit fee"] }],
-};
 const ONE = "q21";
 const TWO = "q49";
 
-export const STEPS = [
-  { cards: 1, caption: `The handbook says nothing about prices. But the agent does not know that yet.` },
-  { cards: 2, caption: `It searches. The answer is not there, so it tries again.` },
-  { cards: 3, caption: `New words, but the same results. Each turn, the LLM reads everything again, so the cost grows faster and faster.` },
-  { cards: 5, caption: `Now it is going round in circles. Without a limit, this could go on for ever.` },
-  { cards: 6, caption: `Here the <strong>limit</strong> is 4 searches. The agent stops, and it says that it could not find the answer.` },
-];
+export const STEPS = filmSteps(STOP_FILM);
 
 export const lesson = {
   question: "When should an agent stop looking?",
@@ -45,6 +34,8 @@ export const lesson = {
     <p>The searches and word counts are real. The decisions and the reworded queries are scripted. We
     count only the words that go in, not the words the LLM writes. Many services also charge less for
     text that was sent before (prompt caching).</p>
+    <h3>Can I use the film?</h3>
+    <p>Yes, as a <a href="media/agentic-rag.gif">GIF of both agentic pages</a>.</p>
     <h3>Settings</h3>`,
   drawFilm,
   drawTry,
@@ -53,8 +44,7 @@ export const lesson = {
 async function load() {
   const [{ pages }, { questions }, dictionary] = await Promise.all(
     ["handbook", "questions", "word-vectors"].map(loadData));
-  const search = sectionSearch(pages, dictionary);
-  return { examples: examples(questions, pages), search };
+  return { pages, questions, dictionary, search: sectionSearch(pages, dictionary) };
 }
 
 export function examples(questions, pages) {
@@ -67,14 +57,12 @@ export function examples(questions, pages) {
 }
 
 async function drawFilm(place) {
-  const { search } = await load();
-  const cards = traceCards(MISSING.question, runAgent(MISSING.plan, search, { k: K, maxSearches: 4 }));
-  place.innerHTML = `<div class="steps"></div><div class="stage">${traceList(cards)}</div>`;
-  player(place.querySelector(".steps"), STEPS, (step) => showCards(place, step.cards));
+  showFilm(place, STOP_FILM, agentStory(await load()));
 }
 
 async function drawTry(place) {
-  const { examples: all, search } = await load();
+  const { pages, questions, search } = await load();
+  const all = examples(questions, pages);
   place.innerHTML = `
     <form class="controls">
       <label class="wide">Question

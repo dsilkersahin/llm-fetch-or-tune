@@ -48,13 +48,14 @@ Examples → **train the model** → question → answer
 | Learning or memorising | Did it learn, or just memorise? | Learning rate, number of passes, new questions |
 | Merging | What happens to the add-on afterwards? | Adding it into the model, rounding |
 | Tuning search | Can search learn your company's words? | Training the search model, not the LLM |
+| The whole process | How does fine-tuning work from end to end? | SFT, LoRA, QLoRA, open models today, a GIF to share |
 
 ### 4. Choosing
 
 | Topic | The question it answers | What it contains |
 |---|---|---|
 | When a fact changes | Which methods keep up? | Results of our own test, old facts and new facts |
-| Which one do I need? | Where should I start? | A few short questions that lead to a suggestion |
+| Which one do I need? | Where should I start? | Four short questions that lead to a suggestion |
 
 ### Not included
 

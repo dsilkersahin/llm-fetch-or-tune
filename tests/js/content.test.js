@@ -9,16 +9,22 @@ import { COMPARED as CUTS, FILM_FACT, STEPS as CHUNK_STEPS, factList, summary } 
 import { BUDGET, COMPARED as PROMPTS, EXAMPLES as PROMPT_EXAMPLES, STEPS as PROMPT_STEPS, countEvidence, followEvidence, searchEveryQuestion } from "../../docs/js/lessons/lesson-04.js";
 import { chunkPage, isWhole } from "../../docs/js/lib/chunk.js";
 import { sectionSearch } from "../../docs/js/lib/prompt.js";
-import { runAgent } from "../../docs/js/lib/agent.js";
+import { MISSING, runAgent } from "../../docs/js/lib/agent.js";
 import { runPipeline } from "../../docs/js/lib/pipeline.js";
-import { SCENES, filmStory, frame } from "../../docs/js/pipeline-film.js";
+import { AGENT_FILM, SEARCH_FILM, STOP_FILM, agentStory } from "../../docs/js/agent-film.js";
+import { frame } from "../../docs/js/film-kit.js";
+import { RAG_FILM, filmStory } from "../../docs/js/pipeline-film.js";
+import { BIG, TUNING_FILM, tuningStory } from "../../docs/js/tuning-film.js";
+import { CHOOSE_FILM, FACT_FILM, factStory } from "../../docs/js/choosing-film.js";
+import { ADVICE, suggest } from "../../docs/js/lessons/lesson-11.js";
+import { trainingMemory } from "../../docs/js/lib/memory.js";
 import { EXAMPLES as AGENT_EXAMPLES, countAnswered } from "../../docs/js/lessons/lesson-09.js";
 import * as lora from "../../docs/js/lessons/lesson-05.js";
 import * as fitting from "../../docs/js/lessons/lesson-06.js";
 import * as merging from "../../docs/js/lessons/lesson-07.js";
 import * as tuning from "../../docs/js/lessons/lesson-08.js";
 import { distance } from "../../docs/js/lib/train.js";
-import { MISSING, examples } from "../../docs/js/lessons/lesson-12.js";
+import { examples } from "../../docs/js/lessons/lesson-12.js";
 import { EXAMPLES as PIPE_EXAMPLES, START } from "../../docs/js/lessons/lesson-13.js";
 import { neededPages, pageText, searchAll } from "../../docs/js/lib/search.js";
 
@@ -179,15 +185,40 @@ test("lesson 3: what it says about the scores is true", () => {
   assert.ok(Math.max(twoStepAtFive.keyword, twoStepAtFive.meaning, twoStepAtFive.hybrid) <= 3);
 });
 
+function drawsCleanly(film, story) {
+  film.scenes.forEach((scene, i) => {
+    for (const s of [0, 0.3, 1, scene.seconds / 2, scene.seconds]) assert.doesNotMatch(frame(film, story, i, s, { withCaption: true }), /NaN|undefined|\[object/, scene.name);
+  });
+}
+
+test("agentic films: they draw, and the searches show what the captions say", () => {
+  const story = agentStory({ pages, questions, dictionary });
+  for (const film of [SEARCH_FILM, STOP_FILM, AGENT_FILM]) drawsCleanly(film, story);
+  assert.ok(story.run.answered && story.run.searches.length === 2 && story.run.searches.every((turn) => turn.found));
+  assert.equal(story.lost.searches.length, 4);
+  assert.equal(story.lost.wordsRead, 906);
+  assert.equal(new Set(story.lost.searches.map((turn) => turn.hits.map((hit) => hit.title).join())).size, 1);
+});
+
+test("fine-tuning film: it draws, and the numbers in it are right", () => {
+  const { models } = load("models");
+  const run = load("training-run");
+  drawsCleanly(TUNING_FILM, tuningStory({ questions, models, run }));
+  assert.equal(run.losses.length, 10);
+  assert.ok(run.losses.at(-1) < run.losses[0]);
+  const [ours, big] = [models.find((m) => m.ours), models.find((m) => m.name === BIG)];
+  assert.equal(Math.round((run.trained_numbers / (ours.billion * 1e9)) * 100), 1);
+  assert.equal(trainingMemory(ours.billion, "lora").toFixed(1), "4.0");
+  assert.deepEqual(["full", "lora", "qlora"].map((method) => trainingMemory(big.billion, method) <= 24), [false, false, true]);
+});
+
 test("whole pipeline: the film shows the real result, and fits its own claims", () => {
   const story = filmStory({ pages, questions, dictionary });
   assert.equal(pages.length, 12);
   assert.equal(story.chunks.length, 60);
   assert.equal(story.asked.length, 23);
   assert.equal(story.top.findIndex((hit) => hit.i === story.target), 1);
-  SCENES.forEach((scene, i) => {
-    for (const s of [0, scene.seconds / 2, scene.seconds]) assert.doesNotMatch(frame(story, i, s, { withCaption: true }), /NaN|undefined/);
-  });
+  drawsCleanly(RAG_FILM, story);
 });
 
 test("whole pipeline: the start works, and each stage can lose the fact", () => {
@@ -290,6 +321,46 @@ test("tuning search: the scores, the film and the warning are true", () => {
   assert.ok(place("q05", 5) < 6);
   assert.ok(place("q03", 0) > 0 && place("q03", 100) === 0);
   for (const id of tuning.EXAMPLES) assert.ok(tests.some((q) => q.id === id), id);
+});
+
+test("when a fact changes: the film and the text say what the results say", () => {
+  const results = load("results");
+  const story = factStory({ handbook: load("handbook"), results });
+  drawsCleanly(FACT_FILM, story);
+  assert.match(story.change.old, /Samir/);
+  assert.match(story.change.new, /Hana/);
+  assert.match(story.question.replies.rag[2][0].text, /Hana/);
+  assert.ok(story.question.replies.tuned[2].every((run) => run.mark === "old"));
+
+  const system = Object.fromEntries(results.systems.map((s) => [s.id, s.versions]));
+  assert.equal(results.questions.length, 36);
+  assert.equal(results.questions.filter((q) => q.kind === "changed").length, 10);
+  assert.equal(results.questions.filter((q) => q.kind === "two-step").length, 8);
+  assert.equal(system.tuned[2].kinds.changed.right, 0);
+  assert.ok(system.tuned[2].kinds.changed.old > 0);
+  for (const id of ["rag", "rag_tuned", "agent"]) {
+    assert.ok(system[id][2].kinds.changed.right >= 0.9, id);
+    // Clearly better than remembering, and too close to each other to call.
+    assert.ok(system[id][2].interval[0] > system.tuned[2].interval[1], id);
+    assert.ok(system[id][2].interval[0] < system.rag[2].right && system[id][2].interval[1] > system.rag[2].right, id);
+    assert.equal(system[id][2].evidence_found, 24);
+  }
+  assert.ok([1, 2].every((v) => system.agent[v].searches === 1 && system.agent[v].kinds["two-step"].right === 0));
+  assert.equal(Math.round(system.agent[2].seconds / system.rag[2].seconds), 5);
+  assert.deepEqual([system.rag[1].right_by_run, system.rag[2].right_by_run], [[23], [23]]);
+  assert.ok(Math.abs(system.tuned[1].right - 0.25) < 0.02 && system.plain[1].right === 0);
+  assert.ok(Object.values(system.tuned[1].kinds).every((kind) => kind.unknown === 0));
+});
+
+test("which one do I need: every set of answers gives a sensible plan", () => {
+  drawsCleanly(CHOOSE_FILM, {});
+  for (const problem of ["facts", "style", "both"]) for (const text of ["long", "short"]) for (const steps of ["one", "many"]) for (const prompted of ["yes", "no"]) {
+    const plan = suggest({ problem, text, steps, prompted });
+    assert.ok(plan.length && plan.every((id) => ADVICE[id]));
+    assert.equal(plan[0] === "prompt", prompted === "no");
+    assert.equal(plan.includes("tune"), problem !== "facts");
+    assert.equal(plan.some((id) => ["rag", "agent", "context"].includes(id)), problem !== "style");
+  }
 });
 
 test("every page loads files that exist", () => {

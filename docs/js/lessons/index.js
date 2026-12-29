@@ -28,13 +28,14 @@ export const CATEGORIES = [
       { n: 6, title: "Learning or memorising", about: "Did it learn, or just memorise?", ready: true },
       { n: 7, title: "Merging", about: "What happens to the add-on afterwards?", ready: true },
       { n: 8, title: "Tuning search", about: "Can search learn your company's words?", ready: true },
+      { n: 14, title: "The whole process", about: "How does fine-tuning work from end to end?", ready: true },
     ],
   },
   {
     name: "Choosing", plain: "Pick the one you need.",
     topics: [
-      { n: 10, title: "When a fact changes", about: "Which methods keep up?" },
-      { n: 11, title: "Which one do I need?", about: "Where should I start?" },
+      { n: 10, title: "When a fact changes", about: "Which methods keep up?", ready: true },
+      { n: 11, title: "Which one do I need?", about: "Where should I start?", ready: true },
     ],
   },
 ];

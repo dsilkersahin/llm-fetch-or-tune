@@ -216,3 +216,39 @@ The models are tiny, so they show how training behaves, not how good an LLM woul
 3. *Would you fine-tune the LLM or the embedding model?*
    Find out what fails. If the evidence is not in the prompt, work on search: hybrid first, then tune the
    embedding model. If the evidence is there and the answer has the wrong style or format, fine-tune the LLM.
+
+## M5: Our own test
+
+**The idea.** Compare systems on questions they never saw, then change the facts and ask again.
+
+**How our code does it.** `experiment/run.py` trains and asks, `score.py` marks, and `report.py` writes
+`docs/data/results.json`. Fine-tuning depends on chance, so it runs with three seeds. A *bootstrap interval*
+draws the 36 questions again and again, to show how much the score depends on which questions we picked.
+
+| Right answers | Version 1 | Version 2 | 95% interval, version 2 |
+|---|---|---|---|
+| Plain LLM | 0% | 0% | – |
+| RAG | 64% | 64% | 47% to 78% |
+| Fine-tuned | 26% | 16% | 6% to 27% |
+| RAG + fine-tuned | 60% | 57% | 42% to 72% |
+| Agentic RAG | 64% | 64% | 47% to 81% |
+
+- On the 10 changed facts, fine-tuning alone gave the new answer 0 times out of 30, and the old one 11 times.
+- Search found all the evidence for 24 of 36 questions. That was the limit for all three systems that search.
+- The agent never made a second search, so it solved none of the 8 two-step questions.
+- We read the answers by hand. The whole-word marking made no clear mistake. One agent answer (q45) is a
+  generous "right": it lists three visits and does not choose.
+
+**Interview questions**
+
+1. *Your fine-tuned model gives an outdated answer. Why, and what do you do?*
+   The fact is stored in its weights. Move changing facts to RAG, where you update a document and embed it
+   again. Keep fine-tuning for style, format and skills.
+
+2. *RAG scores 64%. What do you look at first?*
+   Split the errors: was the evidence in the prompt? Here 12 of the 13 wrong answers had missing evidence,
+   so better search comes before a better prompt.
+
+3. *System A scores 64% and system B 60% on 36 questions. Is A better?*
+   You cannot tell. The intervals overlap almost completely. Ask more questions, and compare both systems
+   question by question.

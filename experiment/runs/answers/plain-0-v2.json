@@ -1,0 +1,326 @@
+[
+ {
+  "id": "q01",
+  "reply": "The kitchen.",
+  "queries": [],
+  "tokens_read": 59,
+  "seconds": 0.17,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q03",
+  "reply": "Within 24 hours.",
+  "queries": [],
+  "tokens_read": 69,
+  "seconds": 0.3,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q05",
+  "reply": "7 days.",
+  "queries": [],
+  "tokens_read": 59,
+  "seconds": 0.18,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q07",
+  "reply": "Antibiotic ointment and flea/tick prevention.",
+  "queries": [],
+  "tokens_read": 61,
+  "seconds": 0.49,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q09",
+  "reply": "A typical dental cleaning can take 30-60 minutes.",
+  "queries": [],
+  "tokens_read": 59,
+  "seconds": 0.57,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q10",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 55,
+  "seconds": 0.25,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q13",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 54,
+  "seconds": 0.24,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q14",
+  "reply": "X-rays.",
+  "queries": [],
+  "tokens_read": 60,
+  "seconds": 0.14,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q16",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 56,
+  "seconds": 0.26,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q17",
+  "reply": "Food for the puppy.",
+  "queries": [],
+  "tokens_read": 62,
+  "seconds": 0.25,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q19",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 55,
+  "seconds": 0.31,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q21",
+  "reply": "Compass visits are led by Dr. Emily Carter.",
+  "queries": [],
+  "tokens_read": 50,
+  "seconds": 0.47,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q22",
+  "reply": "It depends on the clinic's policies and procedures. Typically, it takes about 15-30 minutes.",
+  "queries": [],
+  "tokens_read": 64,
+  "seconds": 1.02,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q24",
+  "reply": "Circular or oval.",
+  "queries": [],
+  "tokens_read": 60,
+  "seconds": 0.22,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q25",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 54,
+  "seconds": 0.25,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q26",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 63,
+  "seconds": 0.27,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q29",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 62,
+  "seconds": 0.26,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q30",
+  "reply": "When the owner requests it or when the animal needs immediate attention.",
+  "queries": [],
+  "tokens_read": 62,
+  "seconds": 0.55,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q32",
+  "reply": "Lantern notes go in a yellow folder.",
+  "queries": [],
+  "tokens_read": 54,
+  "seconds": 0.45,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q33",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 58,
+  "seconds": 0.25,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q34",
+  "reply": "The clinic does not specify an exact time but recommends posting it at least 2 weeks before the appointment date.",
+  "queries": [],
+  "tokens_read": 60,
+  "seconds": 0.9,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q37",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 60,
+  "seconds": 0.27,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q39",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 54,
+  "seconds": 0.23,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q42",
+  "reply": "The big scale is at the Moonwhisker Animal Clinic.",
+  "queries": [],
+  "tokens_read": 61,
+  "seconds": 0.6,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q43",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 55,
+  "seconds": 0.22,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q45",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 66,
+  "seconds": 0.29,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q46",
+  "reply": "The one with treats inside.",
+  "queries": [],
+  "tokens_read": 59,
+  "seconds": 0.25,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q48",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 52,
+  "seconds": 0.2,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q49",
+  "reply": "We use the room for Fido's visits instead.",
+  "queries": [],
+  "tokens_read": 62,
+  "seconds": 0.51,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q50",
+  "reply": "The clinic's staff covers for the absent visitor.",
+  "queries": [],
+  "tokens_read": 67,
+  "seconds": 0.51,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q52",
+  "reply": "The clinic's staff covers for a Pogo visit if its lead is away.",
+  "queries": [],
+  "tokens_read": 57,
+  "seconds": 0.76,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q54",
+  "reply": "The waiting room.",
+  "queries": [],
+  "tokens_read": 67,
+  "seconds": 0.19,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q55",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 57,
+  "seconds": 0.22,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q56",
+  "reply": "The kennel.",
+  "queries": [],
+  "tokens_read": 65,
+  "seconds": 0.2,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q58",
+  "reply": "The nurse or vet technician at the clinic can step in to perform this task.",
+  "queries": [],
+  "tokens_read": 66,
+  "seconds": 0.74,
+  "evidence_found": null,
+  "chunks": []
+ },
+ {
+  "id": "q60",
+  "reply": "I do not know.",
+  "queries": [],
+  "tokens_read": 60,
+  "seconds": 0.25,
+  "evidence_found": null,
+  "chunks": []
+ }
+]

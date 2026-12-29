@@ -1,21 +1,17 @@
 // Search again: what if one search is not enough?
+import { SEARCH_FILM, agentStory } from "../agent-film.js";
 import { bar } from "../charts.js";
 import { loadData } from "../data.js";
+import { filmSteps, showFilm } from "../film-kit.js";
 import { term } from "../glossary.js";
 import { runAgent, twoStepPlan } from "../lib/agent.js";
 import { sectionSearch } from "../lib/prompt.js";
-import { player } from "../player.js";
-import { showCards, traceCards, traceList } from "../trace.js";
+import { traceCards, traceList } from "../trace.js";
 
 export const EXAMPLES = ["q49", "q50", "q54", "q58"];
 export const K = 3;
 
-export const STEPS = [
-  { cards: 1, caption: `This question needs two facts, and they are on two different pages.` },
-  { cards: 2, caption: `The first search finds one fact: borrow the Marble room. But which room is that? Plain RAG would have to answer now.` },
-  { cards: 3, caption: `An <strong>agent</strong> checks first: is this enough? It is not. So it uses the name "Marble" to write a new search.` },
-  { cards: 4, caption: `Now both facts are in the prompt, and the LLM can put them together.` },
-];
+export const STEPS = filmSteps(SEARCH_FILM);
 
 export const lesson = {
   question: "What if one search is not enough?",
@@ -38,7 +34,9 @@ export const lesson = {
     <h3>What is simplified here?</h3>
     <p>The searches are real, and use both keywords and embeddings. The decisions are scripted: we wrote
     the second search ourselves. A real LLM has to notice that something is missing and write that search,
-    and it can get this wrong.</p>`,
+    and it can get this wrong.</p>
+    <h3>Can I use the film?</h3>
+    <p>Yes, as a <a href="media/agentic-rag.gif">GIF of both agentic pages</a>.</p>`,
   drawFilm,
   drawTry,
   drawMore,
@@ -51,7 +49,7 @@ export function countAnswered(questions, pages, search, options) {
 async function load() {
   const [{ pages }, { questions }, dictionary] = await Promise.all(
     ["handbook", "questions", "word-vectors"].map(loadData));
-  return { pages, questions: questions.filter((q) => q.kind === "two-step"), search: sectionSearch(pages, dictionary) };
+  return { pages, dictionary, questions: questions.filter((q) => q.kind === "two-step"), search: sectionSearch(pages, dictionary) };
 }
 
 function cardsFor({ pages, questions, search }, id, maxSearches) {
@@ -61,9 +59,7 @@ function cardsFor({ pages, questions, search }, id, maxSearches) {
 }
 
 async function drawFilm(place) {
-  const { cards } = cardsFor(await load(), EXAMPLES[0], 2);
-  place.innerHTML = `<div class="steps"></div><div class="stage">${traceList(cards)}</div>`;
-  player(place.querySelector(".steps"), STEPS, (step) => showCards(place, step.cards));
+  showFilm(place, SEARCH_FILM, agentStory(await load()));
 }
 
 async function drawTry(place) {

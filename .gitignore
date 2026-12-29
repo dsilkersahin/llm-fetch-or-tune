@@ -1,3 +1,6 @@
 __pycache__/
 .venv/
 .pytest_cache/
+experiment/runs/*/adapter_*
+experiment/runs/*/README.md
+experiment/runs/trial/

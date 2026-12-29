@@ -19,11 +19,6 @@ export function traceCards(question, { searches, answered }, answer) {
   ];
 }
 
-// All cards take up their space from the start, so nothing jumps when one appears.
 export function traceList(cards) {
   return `<ol class="trace">${cards.map((card) => `<li>${card}</li>`).join("")}</ol>`;
-}
-
-export function showCards(place, count) {
-  [...place.querySelector(".trace").children].forEach((card, i) => card.classList.toggle("later", i >= count));
 }

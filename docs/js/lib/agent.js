@@ -3,6 +3,13 @@
 
 const countWords = (text) => text.split(/\s+/).filter(Boolean).length;
 
+// The handbook says nothing about prices. The rewordings are ours.
+export const MISSING = {
+  question: "How much does a Biscuit visit cost?",
+  plan: [{ query: "How much does a Biscuit visit cost?", goal: null,
+    retries: ["Biscuit visit price", "Biscuit visit fee"] }],
+};
+
 // The second search uses the name that the first fact points to.
 export function twoStepPlan(question, pages) {
   const [first, second] = question.evidence;

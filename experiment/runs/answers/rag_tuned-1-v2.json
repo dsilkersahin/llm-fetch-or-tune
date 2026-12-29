@@ -1,0 +1,542 @@
+[
+ {
+  "id": "q01",
+  "reply": "Blue Room",
+  "queries": [
+   "A dog keeps throwing up. Which room should I send it to?"
+  ],
+  "tokens_read": 211,
+  "seconds": 0.27,
+  "evidence_found": true,
+  "chunks": [
+   "Biscuit (upset stomach), What it is: A Biscuit visit is for a pet with an upset stomach. The name comes from the clinic's first patient, a dog who ate a whole tin of them.",
+   "Biscuit (upset stomach), Room and time: Biscuit visits go to the Blue Room. Plan 25 minutes for a Biscuit visit. Odile leads every Biscuit visit.",
+   "Lantern (overnight stay), Before and after: Ask Lantern owners to bring the pet's own bowl. The night nurse looks in on Lantern guests every 3 hours. Send Lantern owners a photo of their pet at 8 pm."
+  ]
+ },
+ {
+  "id": "q03",
+  "reply": "9 days",
+  "queries": [
+   "A cat came in after being sick on the carpet all morning. How long after the visit do we phone the owner?"
+  ],
+  "tokens_read": 227,
+  "seconds": 0.3,
+  "evidence_found": false,
+  "chunks": [
+   "Acorn (first visit for a puppy or kitten), Before and after: Ask Acorn owners to bring a photo of the pet's bed. Phone the owner 7 days after an Acorn visit. Each Acorn pet's paw print goes on the hallway wall.",
+   "Marble (nail trim), Before and after: Ask Marble owners to bring an old towel. Phone the owner 11 days after a Marble visit. Marble visits need no booking on Thursdays.",
+   "Velcro (itchy skin), Before and after: Ask Velcro owners to bring the pet's usual brush. Phone the owner 9 days after a Velcro visit. Lint rollers for Velcro visits are in drawer 6."
+  ]
+ },
+ {
+  "id": "q05",
+  "reply": "9 days",
+  "queries": [
+   "How many days after a Velcro visit do we phone the owner?"
+  ],
+  "tokens_read": 216,
+  "seconds": 0.29,
+  "evidence_found": true,
+  "chunks": [
+   "Velcro (itchy skin), Before and after: Ask Velcro owners to bring the pet's usual brush. Phone the owner 9 days after a Velcro visit. Lint rollers for Velcro visits are in drawer 6.",
+   "Marble (nail trim), Before and after: Ask Marble owners to bring an old towel. Phone the owner 11 days after a Marble visit. Marble visits need no booking on Thursdays.",
+   "Bumblebee (yearly vaccination), Before and after: Ask Bumblebee owners to bring the pet's record booklet. Phone the owner 10 days after a Bumblebee visit. Post the Bumblebee reminder card 3 weeks before the visit."
+  ]
+ },
+ {
+  "id": "q07",
+  "reply": "T-shirt they have worn",
+  "queries": [
+   "An owner says their dog scratches itself all day. What should they bring along?"
+  ],
+  "tokens_read": 214,
+  "seconds": 0.61,
+  "evidence_found": false,
+  "chunks": [
+   "Domino (teeth cleaning), Before and after: Ask Domino owners to bring a soft toy. Phone the owner 1 day after a Domino visit. Every Domino pet goes home with a Shiny Smile badge.",
+   "Umbrella (nervous pet), Before and after: Ask Umbrella owners to bring a T-shirt they have worn. Phone the owner 13 days after an Umbrella visit. Umbrella pets come in through the side door.",
+   "Lantern (overnight stay), Before and after: Ask Lantern owners to bring the pet's own bowl. The night nurse looks in on Lantern guests every 3 hours. Send Lantern owners a photo of their pet at 8 pm."
+  ]
+ },
+ {
+  "id": "q09",
+  "reply": "75 minutes",
+  "queries": [
+   "How long should I plan for a cat that needs its teeth cleaned?"
+  ],
+  "tokens_read": 181,
+  "seconds": 0.47,
+  "evidence_found": true,
+  "chunks": [
+   "Domino (teeth cleaning), Room and time: Domino visits go to the Copper Room. Plan 75 minutes for a Domino visit. Ines leads every Domino visit.",
+   "Domino (teeth cleaning), Plan B: If its own room is full, a Domino visit borrows the Teacup room. If the Domino lead is away, the Pogo lead covers.",
+   "Domino (teeth cleaning), What it is: A Domino visit is for teeth cleaning. The name comes from the black and white tiles on the floor."
+  ]
+ },
+ {
+  "id": "q10",
+  "reply": "D-31",
+  "queries": [
+   "What is the form number for a Domino visit?"
+  ],
+  "tokens_read": 166,
+  "seconds": 0.46,
+  "evidence_found": true,
+  "chunks": [
+   "Domino (teeth cleaning), Paperwork: Fill in form D-31 for each Domino visit. Domino notes go in a white folder.",
+   "Domino (teeth cleaning), What it is: A Domino visit is for teeth cleaning. The name comes from the black and white tiles on the floor.",
+   "Domino (teeth cleaning), Room and time: Domino visits go to the Copper Room. Plan 75 minutes for a Domino visit. Ines leads every Domino visit."
+  ]
+ },
+ {
+  "id": "q13",
+  "reply": "P-58",
+  "queries": [
+   "Which form goes with a Pogo visit?"
+  ],
+  "tokens_read": 183,
+  "seconds": 0.5,
+  "evidence_found": true,
+  "chunks": [
+   "Pogo (sore leg), Paperwork: Fill in form P-58 for each Pogo visit. Pogo notes go in an orange folder.",
+   "Pogo (sore leg), What it is: A Pogo visit is for a pet with a sore leg. The name comes from a terrier who hopped all the way to the front desk.",
+   "Pogo (sore leg), Room and time: Pogo visits go to the Garden Room. Plan 40 minutes for a Pogo visit. Marek leads every Pogo visit."
+  ]
+ },
+ {
+  "id": "q14",
+  "reply": "a short video of the pet walking",
+  "queries": [
+   "A dog is limping. What should the owner bring to the visit?"
+  ],
+  "tokens_read": 207,
+  "seconds": 0.83,
+  "evidence_found": true,
+  "chunks": [
+   "Pogo (sore leg), Before and after: Ask Pogo owners to bring a short video of the pet walking. Phone the owner 3 days after a Pogo visit. The folding ramp for Pogo visits is behind the front desk.",
+   "Umbrella (nervous pet), What it is: An Umbrella visit is for a nervous pet. The name is about giving shy animals somewhere to shelter.",
+   "Velcro (itchy skin), Before and after: Ask Velcro owners to bring the pet's usual brush. Phone the owner 9 days after a Velcro visit. Lint rollers for Velcro visits are in drawer 6."
+  ]
+ },
+ {
+  "id": "q16",
+  "reply": "behind the front desk",
+  "queries": [
+   "Where is the folding ramp for Pogo visits kept?"
+  ],
+  "tokens_read": 196,
+  "seconds": 0.55,
+  "evidence_found": true,
+  "chunks": [
+   "Pogo (sore leg), Before and after: Ask Pogo owners to bring a short video of the pet walking. Phone the owner 3 days after a Pogo visit. The folding ramp for Pogo visits is behind the front desk.",
+   "Pogo (sore leg), Paperwork: Fill in form P-58 for each Pogo visit. Pogo notes go in an orange folder.",
+   "Pogo (sore leg), Plan B: If its own room is full, a Pogo visit borrows the Compass room. If the Pogo lead is away, the Bumblebee lead covers."
+  ]
+ },
+ {
+  "id": "q17",
+  "reply": "a photo of the pet's bed",
+  "queries": [
+   "A family is bringing in their new puppy. What do we ask them to bring?"
+  ],
+  "tokens_read": 218,
+  "seconds": 0.81,
+  "evidence_found": true,
+  "chunks": [
+   "Acorn (first visit for a puppy or kitten), What it is: An Acorn visit is the first visit for a puppy or kitten. The name is a reminder that small things grow.",
+   "Lantern (overnight stay), Before and after: Ask Lantern owners to bring the pet's own bowl. The night nurse looks in on Lantern guests every 3 hours. Send Lantern owners a photo of their pet at 8 pm.",
+   "Acorn (first visit for a puppy or kitten), Before and after: Ask Acorn owners to bring a photo of the pet's bed. Phone the owner 7 days after an Acorn visit. Each Acorn pet's paw print goes on the hallway wall."
+  ]
+ },
+ {
+  "id": "q19",
+  "reply": "A-03",
+  "queries": [
+   "Which form is used for an Acorn visit?"
+  ],
+  "tokens_read": 192,
+  "seconds": 0.5,
+  "evidence_found": true,
+  "chunks": [
+   "Acorn (first visit for a puppy or kitten), Paperwork: Fill in form A-03 for each Acorn visit. Acorn notes go in a mint folder.",
+   "Acorn (first visit for a puppy or kitten), Plan B: If its own room is full, an Acorn visit borrows the Biscuit room. If the Acorn lead is away, the Marble lead covers.",
+   "Acorn (first visit for a puppy or kitten), What it is: An Acorn visit is the first visit for a puppy or kitten. The name is a reminder that small things grow."
+  ]
+ },
+ {
+  "id": "q21",
+  "reply": "Hana",
+  "queries": [
+   "Who leads Compass visits?"
+  ],
+  "tokens_read": 159,
+  "seconds": 0.3,
+  "evidence_found": true,
+  "chunks": [
+   "Compass (microchip), Room and time: Compass visits go to the Harbour Room. Plan 10 minutes for a Compass visit. Hana leads every Compass visit.",
+   "Compass (microchip), What it is: A Compass visit is for fitting a microchip. The name is about helping lost pets find their way home.",
+   "Compass (microchip), Paperwork: Fill in form C-19 for each Compass visit. Compass notes go in a blue folder."
+  ]
+ },
+ {
+  "id": "q22",
+  "reply": "I do not know.",
+  "queries": [
+   "An owner wants their cat chipped in case it gets lost. How long does that take?"
+  ],
+  "tokens_read": 209,
+  "seconds": 0.6,
+  "evidence_found": false,
+  "chunks": [
+   "Compass (microchip), Before and after: Ask Compass owners to bring proof of address. Phone the owner 5 days after a Compass visit. Every Compass pet gets a collar tag shaped like a star.",
+   "Marble (nail trim), Before and after: Ask Marble owners to bring an old towel. Phone the owner 11 days after a Marble visit. Marble visits need no booking on Thursdays.",
+   "Umbrella (nervous pet), Before and after: Ask Umbrella owners to bring a T-shirt they have worn. Phone the owner 13 days after an Umbrella visit. Umbrella pets come in through the side door."
+  ]
+ },
+ {
+  "id": "q24",
+  "reply": "star",
+  "queries": [
+   "What shape is the collar tag a dog gets when it is chipped?"
+  ],
+  "tokens_read": 201,
+  "seconds": 0.21,
+  "evidence_found": true,
+  "chunks": [
+   "Compass (microchip), Before and after: Ask Compass owners to bring proof of address. Phone the owner 5 days after a Compass visit. Every Compass pet gets a collar tag shaped like a star.",
+   "Biscuit (upset stomach), What it is: A Biscuit visit is for a pet with an upset stomach. The name comes from the clinic's first patient, a dog who ate a whole tin of them.",
+   "Velcro (itchy skin), What it is: A Velcro visit is for a pet with itchy skin. The name is a joke about how much fur sticks to our uniforms."
+  ]
+ },
+ {
+  "id": "q25",
+  "reply": "pink",
+  "queries": [
+   "Which colour folder holds Teacup notes?"
+  ],
+  "tokens_read": 181,
+  "seconds": 0.18,
+  "evidence_found": true,
+  "chunks": [
+   "Teacup (check-up for an older pet), Paperwork: Fill in form T-28 for each Teacup visit. Teacup notes go in a pink folder.",
+   "Teacup (check-up for an older pet), Room and time: Teacup visits go to the Library Room. Plan 45 minutes for a Teacup visit. Rosa leads every Teacup visit.",
+   "Compass (microchip), Paperwork: Fill in form C-19 for each Compass visit. Compass notes go in a blue folder."
+  ]
+ },
+ {
+  "id": "q26",
+  "reply": "I do not know.",
+  "queries": [
+   "A fourteen-year-old cat is here for its check-up. What music do we play?"
+  ],
+  "tokens_read": 215,
+  "seconds": 0.65,
+  "evidence_found": true,
+  "chunks": [
+   "Teacup (check-up for an older pet), Before and after: Ask Teacup owners to bring a list of the pet's daily habits. Phone the owner 6 days after a Teacup visit. Play piano music during Teacup visits.",
+   "Teacup (check-up for an older pet), What it is: A Teacup visit is a check-up for an older pet. The name comes from the tea we offer, because these visits are never rushed.",
+   "Teacup (check-up for an older pet), Paperwork: Fill in form T-28 for each Teacup visit. Teacup notes go in a pink folder."
+  ]
+ },
+ {
+  "id": "q29",
+  "reply": "Every 3 hours",
+  "queries": [
+   "A cat is staying the night. How often does the nurse look in on it?"
+  ],
+  "tokens_read": 196,
+  "seconds": 0.5,
+  "evidence_found": true,
+  "chunks": [
+   "Lantern (overnight stay), Before and after: Ask Lantern owners to bring the pet's own bowl. The night nurse looks in on Lantern guests every 3 hours. Send Lantern owners a photo of their pet at 8 pm.",
+   "Lantern (overnight stay), What it is: A Lantern visit is an overnight stay. The name comes from the small lamp we leave on in the corridor.",
+   "Acorn (first visit for a puppy or kitten), What it is: An Acorn visit is the first visit for a puppy or kitten. The name is a reminder that small things grow."
+  ]
+ },
+ {
+  "id": "q30",
+  "reply": "I do not know.",
+  "queries": [
+   "When do we send a photo to an owner whose dog is sleeping at the clinic?"
+  ],
+  "tokens_read": 229,
+  "seconds": 0.52,
+  "evidence_found": true,
+  "chunks": [
+   "Lantern (overnight stay), Before and after: Ask Lantern owners to bring the pet's own bowl. The night nurse looks in on Lantern guests every 3 hours. Send Lantern owners a photo of their pet at 8 pm.",
+   "Acorn (first visit for a puppy or kitten), Before and after: Ask Acorn owners to bring a photo of the pet's bed. Phone the owner 7 days after an Acorn visit. Each Acorn pet's paw print goes on the hallway wall.",
+   "Pogo (sore leg), Before and after: Ask Pogo owners to bring a short video of the pet walking. Phone the owner 3 days after a Pogo visit. The folding ramp for Pogo visits is behind the front desk."
+  ]
+ },
+ {
+  "id": "q32",
+  "reply": "black",
+  "queries": [
+   "What colour folder do Lantern notes go in?"
+  ],
+  "tokens_read": 159,
+  "seconds": 0.21,
+  "evidence_found": true,
+  "chunks": [
+   "Lantern (overnight stay), Paperwork: Fill in form L-40 for each Lantern visit. Lantern notes go in a black folder.",
+   "Compass (microchip), Paperwork: Fill in form C-19 for each Compass visit. Compass notes go in a blue folder.",
+   "Velcro (itchy skin), Paperwork: Fill in form V-07 for each Velcro visit. Velcro notes go in a purple folder."
+  ]
+ },
+ {
+  "id": "q33",
+  "reply": "12 minutes",
+  "queries": [
+   "How many minutes do I plan for a Bumblebee visit?"
+  ],
+  "tokens_read": 215,
+  "seconds": 0.38,
+  "evidence_found": true,
+  "chunks": [
+   "Bumblebee (yearly vaccination), Room and time: Bumblebee visits go to the Meadow Room. Plan 12 minutes for a Bumblebee visit. Yuki leads every Bumblebee visit.",
+   "Bumblebee (yearly vaccination), Plan B: If its own room is full, a Bumblebee visit borrows the Umbrella room. If the Bumblebee lead is away, the Velcro lead covers.",
+   "Bumblebee (yearly vaccination), Before and after: Ask Bumblebee owners to bring the pet's record booklet. Phone the owner 10 days after a Bumblebee visit. Post the Bumblebee reminder card 3 weeks before the visit."
+  ]
+ },
+ {
+  "id": "q34",
+  "reply": "3 weeks before the visit",
+  "queries": [
+   "How early do we post the reminder card for a dog's annual jab?"
+  ],
+  "tokens_read": 228,
+  "seconds": 0.53,
+  "evidence_found": true,
+  "chunks": [
+   "Bumblebee (yearly vaccination), Before and after: Ask Bumblebee owners to bring the pet's record booklet. Phone the owner 10 days after a Bumblebee visit. Post the Bumblebee reminder card 3 weeks before the visit.",
+   "Teacup (check-up for an older pet), Room and time: Teacup visits go to the Library Room. Plan 45 minutes for a Teacup visit. Rosa leads every Teacup visit.",
+   "Acorn (first visit for a puppy or kitten), Before and after: Ask Acorn owners to bring a photo of the pet's bed. Phone the owner 7 days after an Acorn visit. Each Acorn pet's paw print goes on the hallway wall."
+  ]
+ },
+ {
+  "id": "q37",
+  "reply": "I do not know.",
+  "queries": [
+   "A dog's claws are too long. How much time should I book?"
+  ],
+  "tokens_read": 206,
+  "seconds": 0.6,
+  "evidence_found": false,
+  "chunks": [
+   "Velcro (itchy skin), Before and after: Ask Velcro owners to bring the pet's usual brush. Phone the owner 9 days after a Velcro visit. Lint rollers for Velcro visits are in drawer 6.",
+   "Acorn (first visit for a puppy or kitten), Room and time: Acorn visits go to the Sunrise Room. Plan 50 minutes for an Acorn visit. Lotte leads every Acorn visit.",
+   "Pogo (sore leg), Room and time: Pogo visits go to the Garden Room. Plan 40 minutes for a Pogo visit. Marek leads every Pogo visit."
+  ]
+ },
+ {
+  "id": "q39",
+  "reply": "M-16",
+  "queries": [
+   "Which form do we use for Marble visits?"
+  ],
+  "tokens_read": 167,
+  "seconds": 0.42,
+  "evidence_found": true,
+  "chunks": [
+   "Marble (nail trim), What it is: A Marble visit is for a nail trim. The name comes from the smooth floor, which shows every scratch.",
+   "Marble (nail trim), Paperwork: Fill in form M-16 for each Marble visit. Marble notes go in a turquoise folder.",
+   "Marble (nail trim), Room and time: Marble visits go to the Pebble Room. Plan 15 minutes for a Marble visit. Femi leads every Marble visit."
+  ]
+ },
+ {
+  "id": "q42",
+  "reply": "next to the back door",
+  "queries": [
+   "An owner worries that their dog is too heavy. Where is the big scale?"
+  ],
+  "tokens_read": 220,
+  "seconds": 0.58,
+  "evidence_found": true,
+  "chunks": [
+   "Saffron (weight check), Before and after: Ask Saffron owners to bring a photo of the food bowl. Phone the owner 14 days after a Saffron visit. The big scale for Saffron visits is next to the back door.",
+   "Biscuit (upset stomach), What it is: A Biscuit visit is for a pet with an upset stomach. The name comes from the clinic's first patient, a dog who ate a whole tin of them.",
+   "Umbrella (nervous pet), Plan B: If its own room is full, an Umbrella visit borrows the Lantern room. If the Umbrella lead is away, the Biscuit lead covers."
+  ]
+ },
+ {
+  "id": "q43",
+  "reply": "S-25",
+  "queries": [
+   "What form goes with a Saffron visit?"
+  ],
+  "tokens_read": 181,
+  "seconds": 0.44,
+  "evidence_found": true,
+  "chunks": [
+   "Saffron (weight check), Paperwork: Fill in form S-25 for each Saffron visit. Saffron notes go in a red folder.",
+   "Saffron (weight check), What it is: A Saffron visit is a weight check. The name comes from the golden colour of the old kitchen scales.",
+   "Saffron (weight check), Room and time: Saffron visits go to the Orchard Room. Plan 55 minutes for a Saffron visit. Noor leads every Saffron visit."
+  ]
+ },
+ {
+  "id": "q45",
+  "reply": "13 days",
+  "queries": [
+   "A cat was terrified the whole time it was here. How many days later do we phone the owner?"
+  ],
+  "tokens_read": 223,
+  "seconds": 0.41,
+  "evidence_found": true,
+  "chunks": [
+   "Marble (nail trim), Before and after: Ask Marble owners to bring an old towel. Phone the owner 11 days after a Marble visit. Marble visits need no booking on Thursdays.",
+   "Bumblebee (yearly vaccination), Before and after: Ask Bumblebee owners to bring the pet's record booklet. Phone the owner 10 days after a Bumblebee visit. Post the Bumblebee reminder card 3 weeks before the visit.",
+   "Umbrella (nervous pet), Before and after: Ask Umbrella owners to bring a T-shirt they have worn. Phone the owner 13 days after an Umbrella visit. Umbrella pets come in through the side door."
+  ]
+ },
+ {
+  "id": "q46",
+  "reply": "side door",
+  "queries": [
+   "A dog is scared of the clinic. Which door should it use?"
+  ],
+  "tokens_read": 202,
+  "seconds": -0.54,
+  "evidence_found": true,
+  "chunks": [
+   "Biscuit (upset stomach), What it is: A Biscuit visit is for a pet with an upset stomach. The name comes from the clinic's first patient, a dog who ate a whole tin of them.",
+   "Umbrella (nervous pet), What it is: An Umbrella visit is for a nervous pet. The name is about giving shy animals somewhere to shelter.",
+   "Umbrella (nervous pet), Before and after: Ask Umbrella owners to bring a T-shirt they have worn. Phone the owner 13 days after an Umbrella visit. Umbrella pets come in through the side door."
+  ]
+ },
+ {
+  "id": "q48",
+  "reply": "a T-shirt they have worn",
+  "queries": [
+   "What should Umbrella owners bring?"
+  ],
+  "tokens_read": 182,
+  "seconds": 0.63,
+  "evidence_found": true,
+  "chunks": [
+   "Umbrella (nervous pet), Before and after: Ask Umbrella owners to bring a T-shirt they have worn. Phone the owner 13 days after an Umbrella visit. Umbrella pets come in through the side door.",
+   "Umbrella (nervous pet), Paperwork: Fill in form U-11 for each Umbrella visit. Umbrella notes go in a brown folder.",
+   "Umbrella (nervous pet), What it is: An Umbrella visit is for a nervous pet. The name is about giving shy animals somewhere to shelter."
+  ]
+ },
+ {
+  "id": "q49",
+  "reply": "Blue Room",
+  "queries": [
+   "The room for Biscuit visits is full. Which room do we use instead?"
+  ],
+  "tokens_read": 212,
+  "seconds": 0.35,
+  "evidence_found": false,
+  "chunks": [
+   "Biscuit (upset stomach), Room and time: Biscuit visits go to the Blue Room. Plan 25 minutes for a Biscuit visit. Odile leads every Biscuit visit.",
+   "Biscuit (upset stomach), Plan B: If its own room is full, a Biscuit visit borrows the Marble room. If the Biscuit lead is away, the Teacup lead covers.",
+   "Acorn (first visit for a puppy or kitten), Plan B: If its own room is full, an Acorn visit borrows the Biscuit room. If the Acorn lead is away, the Marble lead covers."
+  ]
+ },
+ {
+  "id": "q50",
+  "reply": "Domino",
+  "queries": [
+   "A dog is here because it keeps scratching, but the person who leads those visits is away. Who covers?"
+  ],
+  "tokens_read": 213,
+  "seconds": 0.28,
+  "evidence_found": false,
+  "chunks": [
+   "Pogo (sore leg), What it is: A Pogo visit is for a pet with a sore leg. The name comes from a terrier who hopped all the way to the front desk.",
+   "Biscuit (upset stomach), What it is: A Biscuit visit is for a pet with an upset stomach. The name comes from the clinic's first patient, a dog who ate a whole tin of them.",
+   "Velcro (itchy skin), Plan B: If its own room is full, a Velcro visit borrows the Saffron room. If the Velcro lead is away, the Domino lead covers."
+  ]
+ },
+ {
+  "id": "q52",
+  "reply": "Bumblebee",
+  "queries": [
+   "Who covers a Pogo visit when its lead is away?"
+  ],
+  "tokens_read": 198,
+  "seconds": 0.37,
+  "evidence_found": false,
+  "chunks": [
+   "Pogo (sore leg), Plan B: If its own room is full, a Pogo visit borrows the Compass room. If the Pogo lead is away, the Bumblebee lead covers.",
+   "Saffron (weight check), Plan B: If its own room is full, a Saffron visit borrows the Pogo room. If the Saffron lead is away, the Compass lead covers.",
+   "Domino (teeth cleaning), Plan B: If its own room is full, a Domino visit borrows the Teacup room. If the Domino lead is away, the Pogo lead covers."
+  ]
+ },
+ {
+  "id": "q54",
+  "reply": "I do not know.",
+  "queries": [
+   "A cat is here to be chipped, but the usual room is full. Which room can we borrow?"
+  ],
+  "tokens_read": 204,
+  "seconds": 0.57,
+  "evidence_found": false,
+  "chunks": [
+   "Biscuit (upset stomach), Plan B: If its own room is full, a Biscuit visit borrows the Marble room. If the Biscuit lead is away, the Teacup lead covers.",
+   "Marble (nail trim), Plan B: If its own room is full, a Marble visit borrows the Acorn room. If the Marble lead is away, the Lantern lead covers.",
+   "Lantern (overnight stay), Plan B: If its own room is full, a Lantern visit borrows the Domino room. If the Lantern lead is away, the Umbrella lead covers."
+  ]
+ },
+ {
+  "id": "q55",
+  "reply": "Saffron",
+  "queries": [
+   "The Teacup lead is away today. Who covers?"
+  ],
+  "tokens_read": 207,
+  "seconds": 0.4,
+  "evidence_found": false,
+  "chunks": [
+   "Teacup (check-up for an older pet), Plan B: If its own room is full, a Teacup visit borrows the Velcro room. If the Teacup lead is away, the Saffron lead covers.",
+   "Biscuit (upset stomach), Plan B: If its own room is full, a Biscuit visit borrows the Marble room. If the Biscuit lead is away, the Teacup lead covers.",
+   "Domino (teeth cleaning), Plan B: If its own room is full, a Domino visit borrows the Teacup room. If the Domino lead is away, the Pogo lead covers."
+  ]
+ },
+ {
+  "id": "q56",
+  "reply": "Owl Room",
+  "queries": [
+   "A dog needs to stay the night, but the usual room is full. Where can it go?"
+  ],
+  "tokens_read": 201,
+  "seconds": 0.41,
+  "evidence_found": false,
+  "chunks": [
+   "Lantern (overnight stay), Plan B: If its own room is full, a Lantern visit borrows the Domino room. If the Lantern lead is away, the Umbrella lead covers.",
+   "Lantern (overnight stay), Before and after: Ask Lantern owners to bring the pet's own bowl. The night nurse looks in on Lantern guests every 3 hours. Send Lantern owners a photo of their pet at 8 pm.",
+   "Lantern (overnight stay), Room and time: Lantern visits go to the Owl Room. Plan 30 minutes for a Lantern check-in. Henrik leads every Lantern visit."
+  ]
+ },
+ {
+  "id": "q58",
+  "reply": "Pogo",
+  "queries": [
+   "A cat needs its claws cut, but the person who leads those visits is away. Who steps in?"
+  ],
+  "tokens_read": 199,
+  "seconds": 0.3,
+  "evidence_found": false,
+  "chunks": [
+   "Compass (microchip), Plan B: If its own room is full, a Compass visit borrows the Bumblebee room. If the Compass lead is away, the Acorn lead covers.",
+   "Marble (nail trim), Plan B: If its own room is full, a Marble visit borrows the Acorn room. If the Marble lead is away, the Lantern lead covers.",
+   "Domino (teeth cleaning), Plan B: If its own room is full, a Domino visit borrows the Teacup room. If the Domino lead is away, the Pogo lead covers."
+  ]
+ },
+ {
+  "id": "q60",
+  "reply": "Elif",
+  "queries": [
+   "The person who leads Umbrella visits is away. Who covers for them?"
+  ],
+  "tokens_read": 192,
+  "seconds": 0.3,
+  "evidence_found": false,
+  "chunks": [
+   "Umbrella (nervous pet), Plan B: If its own room is full, an Umbrella visit borrows the Lantern room. If the Umbrella lead is away, the Biscuit lead covers.",
+   "Umbrella (nervous pet), Room and time: Umbrella visits go to the Cloud Room. Plan 60 minutes for an Umbrella visit. Elif leads every Umbrella visit.",
+   "Umbrella (nervous pet), What it is: An Umbrella visit is for a nervous pet. The name is about giving shy animals somewhere to shelter."
+  ]
+ }
+]

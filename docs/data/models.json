@@ -1,0 +1,12 @@
+{
+  "checked": "29 December 2026",
+  "notice": "Sizes and licences come from each model's own page. They can change, so check again before you choose.",
+  "models": [
+    {"name": "Qwen2.5-1.5B", "billion": 1.54, "licence": "Apache 2.0", "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct", "ours": true},
+    {"name": "Gemma 4 E4B", "billion": 8.0, "licence": "Apache 2.0", "url": "https://huggingface.co/google/gemma-4-E4B-it"},
+    {"name": "gpt-oss-20b", "billion": 20.9, "licence": "Apache 2.0", "url": "https://huggingface.co/openai/gpt-oss-20b"},
+    {"name": "Qwen3.8-27B", "billion": 27.8, "licence": "Apache 2.0", "url": "https://huggingface.co/Qwen/Qwen3.8-27B"},
+    {"name": "Gemma 4 31B", "billion": 31.3, "licence": "Apache 2.0", "url": "https://huggingface.co/google/gemma-4-31B-it"},
+    {"name": "DeepSeek-V4-Flash", "billion": 290.9, "licence": "MIT", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"}
+  ]
+}
