@@ -39,6 +39,11 @@ export function searchAll(question, texts, dictionary, balance) {
   return { keyword, meaning, hybrid: mergeByRank(keyword, meaning, balance) };
 }
 
+// The pages that hold the evidence for a question, as numbers.
+export function neededPages(question, pages) {
+  return [...new Set(question.evidence.map((e) => pages.findIndex((page) => page.id === e.page)))];
+}
+
 // Found means: every page that holds evidence is among the first k results.
 export function isFound(list, neededPages, k) {
   const top = list.slice(0, k).map((hit) => hit.page);

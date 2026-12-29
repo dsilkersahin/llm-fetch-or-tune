@@ -170,3 +170,49 @@ on every turn. So an agent needs a limit.
 3. *Your agent sometimes runs for minutes. What do you do?*
    Set a maximum number of steps and a token or time budget. Stop on repeated queries or when nothing new
    comes back. Let it say that it could not find the answer. Then read the traces to see why it loops.
+
+## M4: Fine-tuning
+
+**The idea.** Fine-tuning changes the model itself. *LoRA* does it cheaply: freeze the model and train
+two thin grids, B and A. Their product is a change for every weight.
+
+- **r** is the thin side: how complex the change can be. **Alpha / r** is how strongly it counts.
+- **Overfitting:** the training loss keeps falling while the validation loss rises. Stop at its lowest point.
+- **Merging** adds the add-on into the model. **Quantization** then stores the weights with fewer bits.
+- The **embedding model** can be fine-tuned too. This changes what search finds, not how the LLM writes.
+
+**How our code does it.** `docs/js/lib/train.js` really trains, with gradient descent, in the browser.
+The models are tiny, so they show how training behaves, not how good an LLM would be.
+
+| LoRA on 144 weights | r = 1 | r = 2 | r = 3 |
+|---|---|---|---|
+| Numbers trained | 24 | 48 | 72 |
+| Distance from the change we want | 58% | 27% | 0% |
+
+| Error after rounding | 8 bits | 4 bits | 3 bits | 2 bits |
+|---|---|---|---|---|
+| Merge, then round once | 0.3% | 6.1% | 13.0% | 29.0% |
+| Round, merge, round again | 0.5% | 8.6% | 17.8% | 41.4% |
+
+| Right page in the top 3 (28 unseen questions) | Before | After 100 epochs |
+|---|---|---|
+| Embeddings | 23 | 26 |
+| Hybrid | 26 | 26 |
+
+- Hybrid search without training was as good as the tuned embeddings. With 28 questions, a gap of 3 may
+  also be chance. One question got worse: q03 went from 10th place to not found.
+
+**Interview questions**
+
+1. *Explain LoRA. Why is it cheaper?*
+   The original weights stay frozen. You train B and A, whose product has the shape of the weight grid but
+   far fewer numbers. For a 1,536 by 1,536 grid and r = 16 that is about 2%. You need less memory for
+   training, and you store a small file for each task.
+
+2. *Training loss is falling and validation loss is rising. What is happening, and what do you do?*
+   Overfitting. Go back to the lowest validation loss, use fewer epochs, and add more varied examples.
+   Also check that the validation set has no reworded copies of the training data.
+
+3. *Would you fine-tune the LLM or the embedding model?*
+   Find out what fails. If the evidence is not in the prompt, work on search: hybrid first, then tune the
+   embedding model. If the evidence is there and the answer has the wrong style or format, fine-tune the LLM.

@@ -24,10 +24,10 @@ export const CATEGORIES = [
     name: "Fine-tuning", plain: "Practise until it learns.",
     flow: ["Examples", "*Train the model", "Question", "Answer"],
     topics: [
-      { n: 5, title: "LoRA", about: "How do you train a big model cheaply?" },
-      { n: 6, title: "Learning or memorising", about: "Did it learn, or just memorise?" },
-      { n: 7, title: "Merging", about: "What happens to the add-on afterwards?" },
-      { n: 8, title: "Tuning search", about: "Can search learn your company's words?" },
+      { n: 5, title: "LoRA", about: "How do you train a big model cheaply?", ready: true },
+      { n: 6, title: "Learning or memorising", about: "Did it learn, or just memorise?", ready: true },
+      { n: 7, title: "Merging", about: "What happens to the add-on afterwards?", ready: true },
+      { n: 8, title: "Tuning search", about: "Can search learn your company's words?", ready: true },
     ],
   },
   {

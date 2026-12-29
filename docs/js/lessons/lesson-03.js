@@ -1,9 +1,9 @@
 // Search: how does search find the right page?
+import { board } from "../board.js";
 import { bar } from "../charts.js";
 import { loadData } from "../data.js";
 import { term } from "../glossary.js";
-import { isFound, pageText, searchAll } from "../lib/search.js";
-import { slide } from "../motion.js";
+import { isFound, neededPages, pageText, searchAll } from "../lib/search.js";
 import { player } from "../player.js";
 
 export const METHODS = [
@@ -48,10 +48,6 @@ export const lesson = {
   drawMore,
 };
 
-export function neededPages(question, pages) {
-  return [...new Set(question.evidence.map((e) => pages.findIndex((page) => page.id === e.page)))];
-}
-
 // How many questions have all their pages in the first k results, per kind of question.
 export function countFound(questions, pages, texts, dictionary, k, balance) {
   const rows = ["Uses the codename", "Everyday words", "Two steps"].map((name) =>
@@ -73,41 +69,11 @@ async function load() {
   return { pages, questions, dictionary, texts: pages.map(pageText) };
 }
 
-// The 12 pages as cards that move to their place in the results. Returns a function that
-// shows one search and gives back the position of the right page.
-function board(place, { pages, questions, dictionary, texts }) {
-  place.innerHTML = `<p class="asked"></p><ol class="board">${pages.map((page) =>
-    `<li data-key="${page.id}"><span class="position"></span><strong>${page.codename}</strong><span>${page.plain_name}</span></li>`).join("")}</ol>`;
-  const list = place.querySelector("ol");
-  const cards = [...list.children];
-
-  return (id, method) => {
-    const question = questions.find((q) => q.id === id);
-    const [needed] = neededPages(question, pages);
-    const found = method ? searchAll(question.question, texts, dictionary, BALANCE)[method].map((hit) => hit.page) : [];
-    const order = [...found, ...pages.keys()].filter((page, i, all) => all.indexOf(page) === i);
-
-    place.querySelector(".asked").textContent = `"${question.question}"`;
-    slide(list, () => {
-      order.forEach((page) => {
-        const card = cards[page];
-        const position = found.indexOf(page) + 1;
-        card.querySelector(".position").textContent = position || "–";
-        card.classList.toggle("needed", page === needed);
-        card.classList.toggle("first", position === 1);
-        list.append(card);
-      });
-      list.classList.toggle("unsorted", !method);
-    });
-    return found.indexOf(needed) + 1;
-  };
-}
-
 async function drawFilm(place) {
   const data = await load();
   place.innerHTML = `<div class="steps"></div><div class="stage"></div>`;
   const show = board(place.querySelector(".stage"), data);
-  player(place.querySelector(".steps"), STEPS, ({ question, method }) => show(question, method));
+  player(place.querySelector(".steps"), STEPS, ({ question, method }) => show(question, method, data.dictionary));
 }
 
 async function drawTry(place) {
@@ -127,7 +93,7 @@ async function drawTry(place) {
   const show = board(place.querySelector(".stage"), data);
 
   function update() {
-    const position = show(form.question.value, form.method.value);
+    const position = show(form.question.value, form.method.value, data.dictionary);
     const good = position > 0 && position <= K;
     place.querySelector(".result").innerHTML = `<strong class="${good ? "found" : "missed"}">${good ? "✓ Found." : "✗ Missed."}</strong>
       The right page is number ${position}. The LLM reads the top ${K} (k = ${K}).`;

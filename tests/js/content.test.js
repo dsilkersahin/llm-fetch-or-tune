@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { LESSONS } from "../../docs/js/lessons/index.js";
-import { EXAMPLES, STEPS, countFound, neededPages } from "../../docs/js/lessons/lesson-03.js";
+import { EXAMPLES, STEPS, countFound } from "../../docs/js/lessons/lesson-03.js";
 import { PHRASES, STEPS as WORD_STEPS, nextWords, tenTries } from "../../docs/js/lessons/lesson-01.js";
 import { COMPARED as CUTS, FILM_FACT, STEPS as CHUNK_STEPS, factList, summary } from "../../docs/js/lessons/lesson-02.js";
 import { BUDGET, COMPARED as PROMPTS, EXAMPLES as PROMPT_EXAMPLES, STEPS as PROMPT_STEPS, countEvidence, followEvidence, searchEveryQuestion } from "../../docs/js/lessons/lesson-04.js";
@@ -13,9 +13,14 @@ import { runAgent } from "../../docs/js/lib/agent.js";
 import { runPipeline } from "../../docs/js/lib/pipeline.js";
 import { SCENES, filmStory, frame } from "../../docs/js/pipeline-film.js";
 import { EXAMPLES as AGENT_EXAMPLES, countAnswered } from "../../docs/js/lessons/lesson-09.js";
+import * as lora from "../../docs/js/lessons/lesson-05.js";
+import * as fitting from "../../docs/js/lessons/lesson-06.js";
+import * as merging from "../../docs/js/lessons/lesson-07.js";
+import * as tuning from "../../docs/js/lessons/lesson-08.js";
+import { distance } from "../../docs/js/lib/train.js";
 import { MISSING, examples } from "../../docs/js/lessons/lesson-12.js";
 import { EXAMPLES as PIPE_EXAMPLES, START } from "../../docs/js/lessons/lesson-13.js";
-import { pageText, searchAll } from "../../docs/js/lib/search.js";
+import { neededPages, pageText, searchAll } from "../../docs/js/lib/search.js";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../../docs/data/${name}.json`, import.meta.url), "utf8"));
 const glossary = load("glossary");
@@ -231,6 +236,60 @@ test("know when to stop: the limit, the circles and the cost are true", () => {
   const added = searches.map((turn, i) => turn.wordsRead - (searches[i - 1]?.wordsRead ?? 0));
   assert.ok(added.every((words, i) => i === 0 || words > added[i - 1]));
   assert.ok(run(MISSING.plan, 10, true).searches.length < 10);
+});
+
+test("LoRA: r = 3 is the smallest add-on that copies the change", () => {
+  const off = [1, 2, 3, 4, 6].map((r) => {
+    const { change, learned } = lora.learn(r);
+    return distance(learned, change);
+  });
+  assert.ok(off[0] > off[1] && off[1] > lora.GOOD_ENOUGH);
+  assert.ok(off.slice(2).every((value) => value < 0.01));
+  assert.equal(lora.learn(lora.FILM_R).trained, 72);
+  assert.equal(2 * 1536 * 16, 49152);
+  assert.equal(Math.round((49152 / 1536 ** 2) * 100), 2);
+});
+
+test("learning or memorising: the curve does what the captions say", () => {
+  const at = (epoch) => fitting.train(0.1)[epoch];
+  assert.ok(at(10).fresh < at(0).fresh / 3);
+  assert.ok(at(1000).training < 0.001);
+  assert.ok(at(1000).fresh > at(10).fresh * 2);
+  assert.ok(fitting.train(1.5)[3].training > fitting.train(1.5)[0].training);
+  assert.ok(fitting.train(0.1).every((h) => h.model.length === 12));
+  assert.equal(fitting.verdict(0.1, 10), "good");
+  assert.equal(fitting.verdict(0.1, 1000), "memorised");
+  assert.equal(fitting.verdict(0.01, 3), "early");
+  assert.equal(fitting.verdict(1.5, 10), "unstable");
+  for (const rate of [0.01, 0.1, 0.5]) for (const h of fitting.train(rate)) assert.ok(Number.isFinite(h.fresh));
+});
+
+test("merging: fewer bits and rounding twice both add error", () => {
+  const model = merging.parts();
+  const off = (bits, order) => distance(merging.shrink(model, bits, order), model.merged);
+  for (const order of ["merge-first", "round-first"]) {
+    for (let i = 1; i < merging.BITS.length; i += 1) assert.ok(off(merging.BITS[i], order) > off(merging.BITS[i - 1], order));
+  }
+  for (const bits of merging.BITS) assert.ok(off(bits, "round-first") > off(bits, "merge-first"));
+  assert.ok(off(4, "merge-first") < merging.GOOD_ENOUGH && off(3, "merge-first") > merging.GOOD_ENOUGH);
+});
+
+test("tuning search: the scores, the film and the warning are true", () => {
+  const data = { pages, questions, dictionary, texts };
+  const models = tuning.tunedModels(data);
+  const tests = tuning.testQuestions(questions);
+  const count = (epochs, method) => tuning.countTop(data, tests, models.get(epochs), method);
+  assert.equal(tests.length, 28);
+  assert.equal(questions.filter((q) => q.split === "train").length, 24);
+  assert.deepEqual([count(0, "meaning"), count(100, "meaning"), count(0, "hybrid")], [23, 26, 26]);
+  const place = (id, epochs) => {
+    const q = questions.find((item) => item.id === id);
+    return searchAll(q.question, texts, models.get(epochs), 0.5).meaning.findIndex((hit) => hit.page === neededPages(q, pages)[0]) + 1;
+  };
+  assert.deepEqual([place("q05", 0), place("q05", 100)], [6, 1]);
+  assert.ok(place("q05", 5) < 6);
+  assert.ok(place("q03", 0) > 0 && place("q03", 100) === 0);
+  for (const id of tuning.EXAMPLES) assert.ok(tests.some((q) => q.id === id), id);
 });
 
 test("every page loads files that exist", () => {
