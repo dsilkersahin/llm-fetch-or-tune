@@ -87,3 +87,44 @@ The set of questions is called an *evaluation set*. It is only useful if three t
    No. Split the score by type of question. Ours fails almost every two-step question, and
    the average hides that. A bigger k barely helps, because the second page is only named
    inside the first one.
+
+## M2: From question to prompt
+
+**The idea.** A RAG system is a chain: cut the documents, search them, build a prompt, write an
+answer. A fact can be lost at each step, and the final answer does not tell you which one.
+
+- **Temperature** changes how varied the answers are. It cannot add a missing fact.
+- **Chunking** can split a fact in two before search even starts.
+- **The prompt** has limited room. Evidence can be found and still be cut.
+
+**How our code does it.**
+- `docs/js/lib/nextword.js` counts which word follows the last two words, then applies
+  temperature as `count ** (1 / temperature)`. Text from the handbook page counts ten times as
+  much. That number is our choice, not a measurement.
+- `docs/js/lib/chunk.js` cuts by number of words. Results for the 71 facts our questions use:
+
+| Setting | Facts kept whole | Chunks |
+|---|---|---|
+| 20 words | 42 | 71 |
+| 20 words, 20% overlap | 57 | 83 |
+| 40 words, also cut at headings | 71 | 60 |
+
+- `docs/js/lib/prompt.js` builds the prompt and gives each evidence sentence one of three
+  states: present, cut, or not found. With 100 words of room and the best result last, raising
+  k from 3 to 10 takes the one-step questions with evidence in the prompt from 38 of 48 to 1.
+- The Search page searches whole pages; the Prompt page searches sections. Their scores are not comparable.
+
+**Interview questions**
+
+1. *Does temperature 0 stop an LLM from making things up?*
+   No. It makes the most likely answer more repeatable. If the fact is missing, the most
+   likely answer can still be wrong. Give the model the source text and let it say "I don't know".
+
+2. *How would you choose a chunk size?*
+   Start from the structure: headings and paragraphs, with a size limit for long sections. Then
+   test on real questions: is the evidence whole, and is it found? Bigger chunks split fewer
+   facts but add unrelated text.
+
+3. *You raised k and the answers got worse. Why?*
+   More chunks add unrelated text and can push the evidence out of a full prompt. Models may also
+   overlook facts in the middle of a long prompt. Check the saved prompt before blaming the model.

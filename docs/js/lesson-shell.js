@@ -1,52 +1,39 @@
-// Build a lesson page. Every lesson has the same seven parts, in the same order.
+// Build a topic page: one question, one moving picture, one thing to try, one thing to remember.
 import { loadData, showPage } from "./data.js";
 import { enableTerms } from "./glossary.js";
 import { LESSONS, isReady } from "./lessons/index.js";
 import { finishedLessons, setFinished } from "./progress.js";
 import { settingsTable } from "./settings-table.js";
 
-// A question with buttons. Picking one shows why it is right or wrong.
-function choiceQuestion(place, { question, options }, onAnswer = () => {}) {
-  place.innerHTML = `<p class="question">${question}</p>
-    <div class="options">${options.map((o) => `<button type="button" aria-pressed="false">${o.text}</button>`).join("")}</div>
-    <div class="feedback" role="status"></div>`;
-  const buttons = [...place.querySelectorAll(".options button")];
-  buttons.forEach((button, i) => button.addEventListener("click", () => {
-    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-    const { right, why } = options[i];
-    place.querySelector(".feedback").innerHTML = `<p><strong>${right ? "✓ Yes." : "✗ Not quite."}</strong> ${why}</p>`;
-    onAnswer();
-  }));
-}
-
 showPage(async (main) => {
   const n = Number(new URLSearchParams(location.search).get("n"));
   if (!isReady(n)) {
-    main.innerHTML = `<h1>This lesson is not ready yet</h1><p><a href="index.html">See all lessons</a></p>`;
+    main.innerHTML = `<h1>This page is not ready yet</h1><p><a href="index.html">See all topics</a></p>`;
     return;
   }
   const info = LESSONS.find((l) => l.n === n);
   const [{ lesson }, { settings, sources }] = await Promise.all([
     import(`./lessons/lesson-${String(n).padStart(2, "0")}.js`), loadData("settings")]);
+  const rows = settings.filter((s) => s.lesson === n);
+  const next = LESSONS.slice(LESSONS.indexOf(info) + 1).find((l) => l.ready);
   document.title = `${info.title} · Look it up, or learn it?`;
 
+  const settingsPart = rows.length ? settingsTable(rows, sources) : "";
   main.innerHTML = `
-    <p class="crumb">${info.part} · Lesson ${n}</p>
-    <h1>${info.title}</h1>
-    <section><h2>The situation</h2>${lesson.situation}</section>
-    <section id="guess"><h2>Your guess</h2><div></div></section>
-    <section><h2>Try it</h2>${lesson.tryIt}<div id="figure"></div></section>
-    <section><h2>What happened</h2>${lesson.whatHappened}</section>
-    <section><h2>What the figure leaves out</h2>${lesson.leavesOut}</section>
-    <section><h2>In real life</h2>${lesson.realLife}
-      ${settingsTable(settings.filter((s) => s.lesson === n), sources)}</section>
-    <section id="check"><h2>Check yourself</h2><div></div></section>
+    <p class="crumb">${info.category} · ${info.title}</p>
+    <h1>${lesson.question}</h1>
+    <p class="lead">${lesson.intro}</p>
+    <section class="figure" id="film" aria-label="Moving picture"></section>
+    <section><h2>Try it</h2><p>${lesson.tryIt}</p><div class="figure" id="try"></div></section>
+    <section class="remember"><h2>Remember</h2><p>${lesson.remember}</p></section>
+    <details id="more"><summary>Learn more</summary>${lesson.more}${settingsPart}</details>
     <div class="finish"><button type="button" class="button" id="finish"></button>
-      <a href="index.html">All lessons</a></div>`;
+      ${next ? `<a href="lesson.html?n=${next.n}">Next: ${next.title}</a>` : ""}
+      <a href="index.html">All topics</a></div>`;
 
-  choiceQuestion(main.querySelector("#guess div"), lesson.guess);
-  choiceQuestion(main.querySelector("#check div"), lesson.check);
-  await lesson.drawFigure(main.querySelector("#figure"));
+  await lesson.drawFilm(main.querySelector("#film"));
+  await lesson.drawTry(main.querySelector("#try"));
+  await lesson.drawMore?.(main.querySelector("#more"));
   await enableTerms();
 
   const finish = main.querySelector("#finish");

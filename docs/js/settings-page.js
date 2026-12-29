@@ -10,4 +10,6 @@ showPage(async (main) => {
     ${groups.map((group) => `<section><h2>${group.name}</h2>
       ${settingsTable(settings.filter((s) => s.group === group.id), sources, { showLesson: true })}
     </section>`).join("")}`;
+  // The rows did not exist when the browser looked for the #name in the address, so look again.
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
 });

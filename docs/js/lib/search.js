@@ -1,4 +1,4 @@
-// The three searches in lesson 3: keywords, meaning, and a mix of both ("hybrid").
+// The three searches on the Search page: keywords, meaning, and a mix of both ("hybrid").
 import { bm25 } from "./bm25.js";
 import { cosine, textVector } from "./vectors.js";
 
