@@ -8,7 +8,13 @@ import { PHRASES, STEPS as WORD_STEPS, nextWords, tenTries } from "../../docs/js
 import { COMPARED as CUTS, FILM_FACT, STEPS as CHUNK_STEPS, factList, summary } from "../../docs/js/lessons/lesson-02.js";
 import { BUDGET, COMPARED as PROMPTS, EXAMPLES as PROMPT_EXAMPLES, STEPS as PROMPT_STEPS, countEvidence, followEvidence, searchEveryQuestion } from "../../docs/js/lessons/lesson-04.js";
 import { chunkPage, isWhole } from "../../docs/js/lib/chunk.js";
-import { sectionChunks } from "../../docs/js/lib/prompt.js";
+import { sectionSearch } from "../../docs/js/lib/prompt.js";
+import { runAgent } from "../../docs/js/lib/agent.js";
+import { runPipeline } from "../../docs/js/lib/pipeline.js";
+import { SCENES, filmStory, frame } from "../../docs/js/pipeline-film.js";
+import { EXAMPLES as AGENT_EXAMPLES, countAnswered } from "../../docs/js/lessons/lesson-09.js";
+import { MISSING, examples } from "../../docs/js/lessons/lesson-12.js";
+import { EXAMPLES as PIPE_EXAMPLES, START } from "../../docs/js/lessons/lesson-13.js";
 import { pageText, searchAll } from "../../docs/js/lib/search.js";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../../docs/data/${name}.json`, import.meta.url), "utf8"));
@@ -123,7 +129,7 @@ test("lesson 2: the fact counts in the text are true", () => {
 });
 
 test("lesson 4: the evidence counts in the text are true", () => {
-  const results = searchEveryQuestion(questions, sectionChunks(pages), dictionary);
+  const results = searchEveryQuestion(questions, pages, dictionary);
   const counts = PROMPTS.map((options) => countEvidence(questions, results, { ...options, budget: BUDGET }));
   assert.deepEqual(counts.map(({ one }) => one.present), [41, 38, 42, 1]);
   assert.ok(counts.every(({ one, two }) => one.total === 48 && two.total === 12 && two.found === 0));
@@ -166,6 +172,65 @@ test("lesson 3: what it says about the scores is true", () => {
   assert.ok(twoStep.hybrid <= 1);
   const [, , twoStepAtFive] = countFound(questions, pages, texts, dictionary, 5, 0.5);
   assert.ok(Math.max(twoStepAtFive.keyword, twoStepAtFive.meaning, twoStepAtFive.hybrid) <= 3);
+});
+
+test("whole pipeline: the film shows the real result, and fits its own claims", () => {
+  const story = filmStory({ pages, questions, dictionary });
+  assert.equal(pages.length, 12);
+  assert.equal(story.chunks.length, 60);
+  assert.equal(story.asked.length, 23);
+  assert.equal(story.top.findIndex((hit) => hit.i === story.target), 1);
+  SCENES.forEach((scene, i) => {
+    for (const s of [0, scene.seconds / 2, scene.seconds]) assert.doesNotMatch(frame(story, i, s, { withCaption: true }), /NaN|undefined/);
+  });
+});
+
+test("whole pipeline: the start works, and each stage can lose the fact", () => {
+  const run = ({ id, guesses }, change = {}) =>
+    runPipeline({ pages, dictionary, question: questions.find((q) => q.id === id), guesses }, { ...START, ...change });
+  const [limping] = PIPE_EXAMPLES;
+  assert.equal(run(limping).right, 10);
+  const loses = (state, changes) => assert.ok(changes.some((change) => run(limping, change).state === state), state);
+  loses("split", [10, 15, 20].map((size) => ({ size, atHeadings: false })));
+  loses("not-found", [{ k: 1 }]);
+  loses("cut", [{ k: 10, order: "best-last" }]);
+  const hot = run(limping, { temperature: 2 });
+  assert.ok(hot.state === "present" && hot.right < 10);
+  // Every question can be answered with some setting, and a missing fact is never answered right.
+  for (const example of PIPE_EXAMPLES) {
+    assert.ok(["keyword", "meaning", "hybrid"].some((method) => run(example, { method, k: 5, budget: 300 }).right === 10), example.id);
+    assert.equal(run(example, { size: 10, atHeadings: false, k: 1, budget: 40 }).state === "present", run(example, { size: 10, atHeadings: false, k: 1, budget: 40 }).right > 0);
+  }
+});
+
+test("search again: one search is never enough, two are", () => {
+  const search = sectionSearch(pages, dictionary);
+  const twoStep = questions.filter((q) => q.kind === "two-step");
+  assert.equal(twoStep.length, 12);
+  assert.equal(countAnswered(twoStep, pages, search, { k: 3, maxSearches: 1 }), 0);
+  assert.equal(countAnswered(twoStep, pages, search, { k: 3, maxSearches: 2 }), 12);
+  for (const q of twoStep) {
+    const hits = search(q.question).slice(0, 10);
+    assert.ok(!q.evidence.every((e) => hits.some((hit) => hit.text.includes(e.sentence))), q.id);
+  }
+  for (const id of AGENT_EXAMPLES) assert.ok(twoStep.some((q) => q.id === id));
+});
+
+test("know when to stop: the limit, the circles and the cost are true", () => {
+  const search = sectionSearch(pages, dictionary);
+  const run = (plan, maxSearches, stopWhenStuck) => runAgent(plan, search, { k: 3, maxSearches, stopWhenStuck });
+  const [one, two] = examples(questions, pages);
+  assert.ok(run(one.plan, 1).answered && !run(two.plan, 1).answered && run(two.plan, 2).answered);
+  assert.ok(run(two.plan, 10, true).answered);
+  assert.doesNotMatch(pages.map(pageText).join(" "), /price|cost|fee\b|pay\b/i);
+
+  const { searches, answered } = run(MISSING.plan, 4);
+  assert.ok(!answered && searches.length === 4);
+  assert.deepEqual(searches.map((turn) => turn.query === searches[2].query), [false, false, true, true]);
+  assert.equal(searches[3].isNew, false);
+  const added = searches.map((turn, i) => turn.wordsRead - (searches[i - 1]?.wordsRead ?? 0));
+  assert.ok(added.every((words, i) => i === 0 || words > added[i - 1]));
+  assert.ok(run(MISSING.plan, 10, true).searches.length < 10);
 });
 
 test("every page loads files that exist", () => {

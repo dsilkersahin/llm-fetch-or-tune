@@ -6,6 +6,8 @@
   "rag": {"name": "RAG", "text": "Retrieval-augmented generation. Search your documents first, then give the LLM what you found along with the question."},
   "chunk": {"name": "Chunk", "text": "A piece of a document. Long documents are cut into chunks so that search can return just the useful part."},
   "overlap": {"name": "Overlap", "text": "Text repeated at the end of one chunk and the start of the next, so that fewer facts are cut in half."},
+  "vector-database": {"name": "Vector database", "text": "A store for embeddings that can quickly find the ones closest to a question. Also called a vector store or vector index."},
+  "context-window": {"name": "Context window", "text": "The most text an LLM can read at once, counted in tokens. The prompt and the answer both have to fit."},
   "evidence": {"name": "Evidence", "text": "The sentence in the documents that proves the answer."},
   "keyword-search": {"name": "Keyword search", "text": "Search that looks for the exact words of the question."},
   "bm25": {"name": "BM25", "text": "A widely used keyword search formula. Rare words count for more than common ones, and long pages get no unfair advantage."},
@@ -14,7 +16,7 @@
   "cosine": {"name": "Cosine similarity", "text": "A score for how closely two embeddings point in the same direction. In our figure, 1 means the same direction and 0 means nothing in common."},
   "hybrid": {"name": "Hybrid search", "text": "Keyword search and meaning search used together, with their results merged into one list."},
   "rank-fusion": {"name": "Rank fusion", "text": "A way to merge result lists using each page's position in them, not its score. It helps because the two searches score on different scales."},
-  "k": {"name": "k", "text": "How many search results are given to the LLM."},
+  "k": {"name": "k (top k)", "text": "How many chunks from the search results are given to the LLM. Also written as top_k."},
   "fine-tuning": {"name": "Fine-tuning", "text": "Training an existing model a little more, on your own examples, so that the model itself changes."},
   "weights": {"name": "Weights", "text": "The numbers inside a model. Training changes them."},
   "lora": {"name": "LoRA", "text": "A cheaper way to fine-tune. The original weights stay as they are, and a small add-on is trained instead."},
@@ -24,5 +26,7 @@
   "dropout": {"name": "Dropout", "text": "Switching off random parts during training, so that the model relies less on any single one."},
   "overfitting": {"name": "Memorising (overfitting)", "text": "Doing well on the training examples but badly on new ones."},
   "quantization": {"name": "Quantization", "text": "Storing weights with fewer bits. It saves memory and adds small rounding errors."},
-  "agent": {"name": "Agent", "text": "An LLM that can choose its next action, such as searching again, before it answers."}
+  "agent": {"name": "Agent", "text": "An LLM that can choose its next action, such as searching again, before it answers."},
+  "multi-hop": {"name": "Multi-hop question", "text": "A question that needs several facts, where one fact tells you what to look for next."},
+  "tool-call": {"name": "Tool call", "text": "A request from an LLM to use something outside itself, such as a search. The program runs it and gives back the result."}
 }

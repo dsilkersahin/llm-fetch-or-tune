@@ -128,3 +128,45 @@ answer. A fact can be lost at each step, and the final answer does not tell you 
 3. *You raised k and the answers got worse. Why?*
    More chunks add unrelated text and can push the evidence out of a full prompt. Models may also
    overlook facts in the middle of a long prompt. Check the saved prompt before blaming the model.
+
+## M3: The whole pipeline, and agents
+
+**The idea.** RAG has two parts. *Indexing* runs once: chunk, embed, store in a vector database.
+*Querying* runs for every question: embed the question, retrieve the top k chunks, augment the prompt,
+generate. A fact lost at one stage cannot come back later.
+
+An *agent* adds a loop: search, look, decide, search again. This solves *multi-hop* questions, where
+the first fact tells you what to look for next. It costs more, because the LLM reads everything again
+on every turn. So an agent needs a limit.
+
+**How our code does it.**
+- `docs/js/lib/pipeline.js` runs all stages for one question and reports where the fact is lost. The
+  answers come from a word picker, not an LLM.
+- `docs/js/pipeline-film.js` draws every frame from the time alone. The page and
+  `docs/media/rag-end-to-end.gif` use the same drawing code. `tools/make-gif.mjs` makes the GIF.
+- `docs/js/lib/agent.js` runs the loop. The searches are real and the decisions are scripted.
+  So the table below shows what a *second search* can reach, not how well an LLM would decide.
+
+| Chunks per search | One search | Two searches |
+|---|---|---|
+| k = 1 | 0 of 12 | 1 of 12 |
+| k = 3 | 0 of 12 | 12 of 12 |
+| k = 10 | 0 of 12 | 12 of 12 |
+
+- For a question the handbook cannot answer, 4 searches make the LLM read 906 words, and 10 make it
+  read 4,935. Stopping when nothing new comes back takes 2 searches and 275 words.
+
+**Interview questions**
+
+1. *Walk me through a RAG system.*
+   Indexing: load, chunk, embed, store. Query: embed the question with the same model, retrieve the top k
+   (often hybrid, sometimes with a reranker), build the prompt, generate. Then say how you would test
+   retrieval and generation separately.
+
+2. *When would you use an agent instead of plain RAG?*
+   When one fact is needed to find the next, or when the first query often misses. If most questions need
+   one fact, plain RAG is faster, cheaper and easier to debug.
+
+3. *Your agent sometimes runs for minutes. What do you do?*
+   Set a maximum number of steps and a token or time budget. Stop on repeated queries or when nothing new
+   comes back. Let it say that it could not find the answer. Then read the traces to see why it loops.

@@ -2,8 +2,7 @@
 import { bar } from "../charts.js";
 import { loadData } from "../data.js";
 import { term } from "../glossary.js";
-import { INSTRUCTION, buildContext, evidenceState, sectionChunks } from "../lib/prompt.js";
-import { searchAll } from "../lib/search.js";
+import { INSTRUCTION, buildContext, evidenceState, sectionSearch } from "../lib/prompt.js";
 import { slide } from "../motion.js";
 import { player } from "../player.js";
 
@@ -13,24 +12,24 @@ export const BUDGET = 100;
 
 export const STEPS = [
   { question: "q21", k: 1, order: "best-first", caption: `This is a <strong>prompt</strong>: everything the LLM reads. It holds an instruction, what search found, and the question. The <mark>yellow sentence</mark> has the answer.` },
-  { question: "q21", k: 5, order: "best-first", caption: `Now we add more search results. But there is only room for 100 words of them. The LLM never sees the crossed-out text.` },
+  { question: "q21", k: 5, order: "best-first", caption: `Now we raise <strong>k</strong>, the number of chunks, to 5. But there is only room for 100 words. The LLM never sees the crossed-out text.` },
   { question: "q21", k: 5, order: "best-last", caption: `Some systems put the best result last, next to the question. Here the weaker results fill the space, and the answer is cut off.` },
-  { question: "q21", k: 3, order: "best-last", caption: `Use fewer results, and there is room for the answer again.` },
+  { question: "q21", k: 3, order: "best-last", caption: `Lower k to 3, and there is room for the answer again.` },
   { question: "q01", k: 3, order: "best-first", caption: `This time there is no yellow sentence. Search did not find it. More room will not help: we have to fix the search.` },
 ];
 
 // The settings compared in "Learn more".
 export const COMPARED = [
-  { name: "3 results, best first", k: 3, order: "best-first" },
-  { name: "3 results, best last", k: 3, order: "best-last" },
-  { name: "10 results, best first", k: 10, order: "best-first" },
-  { name: "10 results, best last", k: 10, order: "best-last" },
+  { name: "k = 3, best first", k: 3, order: "best-first" },
+  { name: "k = 3, best last", k: 3, order: "best-last" },
+  { name: "k = 10, best first", k: 10, order: "best-first" },
+  { name: "k = 10, best last", k: 10, order: "best-last" },
 ];
 
 export const lesson = {
   question: "What does the LLM really read?",
   intro: `Only the prompt. If the answer is not in there, the LLM cannot look it up.`,
-  tryIt: `Put the best result last, then add more results. When does the yellow sentence get crossed out?`,
+  tryIt: `Put the best chunk last, then raise k. When does the yellow sentence get crossed out?`,
   remember: `Wrong answer? Read the prompt before you blame the LLM.`,
   more: `
     <h3>What are these called?</h3>
@@ -56,10 +55,9 @@ export const lesson = {
 };
 
 // Search all sections for every question, using both keywords and meaning.
-export function searchEveryQuestion(questions, chunks, dictionary) {
-  const texts = chunks.map((chunk) => `${chunk.title}: ${chunk.text}`);
-  return new Map(questions.map((q) =>
-    [q.id, searchAll(q.question, texts, dictionary, 0.5).hybrid.map((hit) => chunks[hit.page])]));
+export function searchEveryQuestion(questions, pages, dictionary) {
+  const search = sectionSearch(pages, dictionary);
+  return new Map(questions.map((q) => [q.id, search(q.question)]));
 }
 
 export function followEvidence(question, ranked, { k, order, budget }) {
@@ -84,7 +82,7 @@ export function countEvidence(questions, results, options) {
 async function load() {
   const [{ pages }, { questions }, dictionary] = await Promise.all(
     ["handbook", "questions", "word-vectors"].map(loadData));
-  return { questions, results: searchEveryQuestion(questions, sectionChunks(pages), dictionary) };
+  return { questions, results: searchEveryQuestion(questions, pages, dictionary) };
 }
 
 // The whole prompt as one sheet of paper. Returns a function that shows one setting and
@@ -129,9 +127,9 @@ async function drawTry(place) {
       <label class="wide">Question
         <select name="question">${EXAMPLES.map((id) =>
           `<option value="${id}">${data.questions.find((q) => q.id === id).question}</option>`).join("")}</select></label>
-      <label>Search results used: <output name="kText"></output>
+      <label>Top k (chunks used): <output name="kText"></output>
         <input type="range" name="k" min="1" max="10" value="3"></label>
-      <fieldset><legend>Best result</legend>
+      <fieldset><legend>Best chunk</legend>
         <label><input type="radio" name="order" value="best-first" checked> First</label>
         <label><input type="radio" name="order" value="best-last"> Last</label></fieldset>
     </form>

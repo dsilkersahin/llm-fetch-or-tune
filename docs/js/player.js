@@ -1,4 +1,5 @@
 // Plays a moving picture step by step: Back, Play, Next. It never starts by itself.
+// A step may set its own number of seconds.
 const SECONDS_PER_STEP = 6;
 
 export function player(place, steps, show) {
@@ -25,7 +26,7 @@ export function player(place, steps, show) {
   }
 
   function stop() {
-    clearInterval(timer);
+    clearTimeout(timer);
     timer = null;
     button("play").textContent = current === steps.length - 1 ? "Play again" : "Play";
   }
@@ -33,10 +34,12 @@ export function player(place, steps, show) {
   function play() {
     go(current === steps.length - 1 ? 0 : current + 1);
     button("play").textContent = "Pause";
-    timer = setInterval(() => {
+    const wait = () => setTimeout(() => {
       go(current + 1);
       if (current === steps.length - 1) stop();
-    }, SECONDS_PER_STEP * 1000);
+      else timer = wait();
+    }, (steps[current].seconds ?? SECONDS_PER_STEP) * 1000);
+    timer = wait();
   }
 
   button("play").onclick = () => (timer ? stop() : play());

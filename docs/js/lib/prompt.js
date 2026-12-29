@@ -1,4 +1,5 @@
 // Build the prompt an LLM would read, and check whether the evidence is in it.
+import { searchAll } from "./search.js";
 
 export const INSTRUCTION = "Answer using only the handbook text below. If the answer is not there, say you do not know.";
 
@@ -8,6 +9,13 @@ export function sectionChunks(pages) {
     title: `${page.codename} (${page.plain_name}), ${section.heading}`,
     text: section.sentences.join(" "),
   })));
+}
+
+// Hybrid search over all sections. Returns a function: question in, chunks out, best first.
+export function sectionSearch(pages, dictionary) {
+  const chunks = sectionChunks(pages);
+  const texts = chunks.map((chunk) => `${chunk.title}: ${chunk.text}`);
+  return (question) => searchAll(question, texts, dictionary, 0.5).hybrid.map((hit) => chunks[hit.page]);
 }
 
 const countWords = (text) => text.split(/\s+/).filter(Boolean).length;

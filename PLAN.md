@@ -27,6 +27,7 @@ Question → **search the documents** → LLM reads what was found → answer
 | Chunks | How do you cut up a document? | Chunk size, overlap, cutting at headings |
 | Search | How does search find the right page? | Keywords, meaning, using both |
 | Prompt | What does the LLM really read? | Number of results, limited space, order |
+| The whole pipeline | How does RAG work from end to end? | All settings together, embeddings, a GIF to share |
 
 ### 2. Agentic: look again
 
@@ -66,6 +67,8 @@ and uploading your own files.
 2. **One moving picture**, played step by step.
 3. **One thing to try.**
 4. **One sentence to remember.**
+
+Controls use the names people use at work, such as "top k" and "chunk overlap".
 
 Settings, scores and limits go in a closed "Learn more" box.
 

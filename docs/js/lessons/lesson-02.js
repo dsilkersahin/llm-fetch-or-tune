@@ -10,9 +10,9 @@ export const FILM_FACT = "If its own room is full, a Biscuit visit borrows the M
 const UNCUT = { size: 1000, overlapShare: 0, atHeadings: false };
 
 export const STEPS = [
-  { options: UNCUT, caption: `This is one page of the clinic's handbook. Search works better with small pieces, so we cut it up. Watch the <mark>yellow fact</mark>.` },
+  { options: UNCUT, caption: `This is one page of the clinic's handbook. Search works better with small pieces, called <strong>chunks</strong>. Watch the <mark>yellow fact</mark>.` },
   { options: { size: 20, overlapShare: 0, atHeadings: false }, caption: `Cut after every 20 words. The fact is now in two pieces, and neither piece makes sense alone.` },
-  { options: { size: 20, overlapShare: 0.3, atHeadings: false }, caption: `<strong>Overlap</strong> starts each piece with the end of the one before. The fact is whole again, but now there is more text to search.` },
+  { options: { size: 20, overlapShare: 0.3, atHeadings: false }, caption: `<strong>Chunk overlap</strong> starts each piece with the end of the one before. The fact is whole again, but now there is more text to search.` },
   { options: { size: 60, overlapShare: 0, atHeadings: false }, caption: `Or make <strong>bigger pieces</strong>. The fact is whole, but each piece mixes many topics.` },
   { options: { size: 40, overlapShare: 0, atHeadings: true }, caption: `Or cut <strong>at the headings</strong>. The fact is whole, nothing is repeated, and each piece has one topic.` },
 ];
@@ -32,8 +32,8 @@ export const lesson = {
   remember: `Cut where the topic changes, not in the middle of a fact.`,
   more: `
     <h3>What are these called?</h3>
-    <p>The pieces are called ${term("chunk", "chunks")}. Text that is repeated between them is called
-    ${term("overlap", "overlap")}.</p>
+    <p>The pieces are ${term("chunk", "chunks")}, and cutting them is chunking. In most tools the two settings
+    are called chunk_size and chunk_overlap (${term("overlap", "overlap")}).</p>
     <h3>How much does the cut matter?</h3>
     <p>Our questions need 71 facts from the handbook, one sentence each. This table counts how many stay
     in one piece.</p>
@@ -123,9 +123,9 @@ async function drawTry(place) {
   const pageFacts = facts.filter((f) => f.page === page.id).map((f) => f.sentence);
   place.innerHTML = `
     <form class="controls">
-      <label>Size of each piece: <output name="sizeText"></output>
+      <label>Chunk size: <output name="sizeText"></output>
         <input type="range" name="size" min="10" max="60" step="5" value="20"></label>
-      <label>Overlap: <output name="overlapText"></output>
+      <label>Chunk overlap: <output name="overlapText"></output>
         <input type="range" name="overlap" min="0" max="50" step="10" value="0"></label>
       <label class="tick wide"><input type="checkbox" name="headings"> Also cut at every heading</label>
     </form>
@@ -158,7 +158,7 @@ async function drawTry(place) {
 async function drawMore(place) {
   const { pages, facts } = await load();
   place.querySelector("#scores").innerHTML = `<table class="score plain">
-    <thead><tr><th scope="col">How we cut</th><th scope="col">Whole facts</th><th scope="col">Pieces</th><th scope="col">Repeated words</th></tr></thead>
+    <thead><tr><th scope="col">How we cut</th><th scope="col">Whole facts</th><th scope="col">Chunks</th><th scope="col">Repeated words</th></tr></thead>
     <tbody>${COMPARED.map(({ name, ...options }) => {
       const { whole, chunkCount, repeated } = summary(pages, facts, options);
       return `<tr><th scope="row">${name}</th><td>${whole}/${facts.length}${bar(whole / facts.length)}</td>

@@ -7,9 +7,9 @@ import { slide } from "../motion.js";
 import { player } from "../player.js";
 
 export const METHODS = [
-  { id: "keyword", name: "Keywords" },
-  { id: "meaning", name: "Meaning" },
-  { id: "hybrid", name: "Both" },
+  { id: "keyword", name: "Keywords (BM25)" },
+  { id: "meaning", name: "Meaning (embeddings)" },
+  { id: "hybrid", name: "Both (hybrid)" },
 ];
 export const EXAMPLES = ["q14", "q21", "q28", "q46", "q06"];
 const BALANCE = 0.5;
@@ -18,10 +18,10 @@ const K = 3;
 export const STEPS = [
   { question: "q14", method: null, caption: `The clinic's handbook has 12 pages. The <mark>yellow page</mark> has the answer. Can search find it?` },
   { question: "q14", method: "keyword", caption: `<strong>Keyword search</strong> looks for the same words. No page says "limping", but the Biscuit page says "dog". The wrong page comes first.` },
-  { question: "q14", method: "meaning", caption: `<strong>Meaning search</strong> looks for similar ideas. "Limping" is close to "sore leg". The right page comes first.` },
+  { question: "q14", method: "meaning", caption: `<strong>Meaning search</strong> looks for similar ideas. It compares <strong>embeddings</strong>, and "limping" is close to "sore leg". The right page comes first.` },
   { question: "q21", method: "meaning", caption: `Now ask about a codename. Meaning search thinks "Compass" is a real compass. The wrong page comes first.` },
   { question: "q21", method: "keyword", caption: `Keyword search just looks for the word "Compass". The right page comes first.` },
-  { question: "q21", method: "hybrid", caption: `Each search misses pages that the other one finds. So many systems use <strong>both</strong>.` },
+  { question: "q21", method: "hybrid", caption: `Each search misses pages that the other one finds. So many systems use both. This is <strong>hybrid search</strong>.` },
 ];
 
 export const lesson = {
@@ -130,7 +130,7 @@ async function drawTry(place) {
     const position = show(form.question.value, form.method.value);
     const good = position > 0 && position <= K;
     place.querySelector(".result").innerHTML = `<strong class="${good ? "found" : "missed"}">${good ? "✓ Found." : "✗ Missed."}</strong>
-      The right page is number ${position}. The LLM reads the first ${K}.`;
+      The right page is number ${position}. The LLM reads the top ${K} (k = ${K}).`;
   }
   form.addEventListener("input", update);
   update();
