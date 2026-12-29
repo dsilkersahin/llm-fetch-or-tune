@@ -1,5 +1,7 @@
 # Look it up, or learn it?
 
+**[Open the website](https://dsilkersahin.github.io/llm-fetch-or-tune/)**
+
 An LLM does not know what is in your own documents. This small website shows, with moving
 pictures and plain English, three ways to help it:
 
@@ -29,9 +31,11 @@ From examples to a trained model, with SFT, LoRA and QLoRA.
 
 ![Animation of fine-tuning from examples to a trained model](docs/media/fine-tuning-end-to-end.gif)
 
-## Open the website
+## Use it
 
-You need Python 3 and a browser. There is nothing to install or build.
+Open <https://dsilkersahin.github.io/llm-fetch-or-tune/>. There is nothing to install.
+
+To run it on your own computer, you need Python 3 and a browser:
 
 ```bash
 git clone https://github.com/dsilkersahin/llm-fetch-or-tune.git
@@ -97,3 +101,7 @@ npm test                                  # the website, needs Node.js 22
 - `tools`: the script that makes the GIFs
 - `PLAN.md`: what is included
 - `LEARNING_NOTES.md`: the ideas behind each step, with interview questions
+
+## Licence
+
+[MIT](LICENSE). You may use, change and share it.
